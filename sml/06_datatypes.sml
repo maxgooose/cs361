@@ -1,26 +1,24 @@
-(* 06_datatypes.sml
-   SML slides 46 and 47: the datatype Nat and its functions.
-   Run:  sml 06_datatypes.sml *)
+(* 06_datatypes.sml: slides 46 and 47 *)
 
-(* slide 46: natural numbers, Zero or the successor of a Nat *)
+(* slide 46: datatype Nat *)
 datatype Nat = Zero | Suc of Nat;
 
-(* slide 46: addition. slide type  Nat -> Nat -> Nat *)
+(* slide 46: plus *)
 fun plus n Zero = n
 | plus n (Suc(p)) = Suc(plus n p);
-plus (Suc(Zero)) (Suc(Zero));    (* val it = Suc (Suc Zero) : Nat *)
+plus (Suc(Zero)) (Suc(Zero));
 
-(* slide 46: multiplication. slide type  Nat -> Nat -> Nat *)
+(* slide 46: times *)
 fun times n Zero = Zero
 | times n (Suc(p)) = plus (times n p) n ;
-times (Suc(Zero)) (Suc(Zero));   (* val it = Suc Zero : Nat *)
+times (Suc(Zero)) (Suc(Zero));
 
-(* slide 47: Nat to int. slide type  Nat -> int *)
+(* slide 47: natint *)
 fun natint Zero = 0
 | natint (Suc(n)) = natint(n) + 1;
-natint(Suc(Suc(Suc(Zero))));     (* val it = 3 : int *)
+natint(Suc(Suc(Suc(Zero))));
 
-(* slide 47: int to Nat. slide type  int -> Nat *)
+(* slide 47: intnat *)
 fun intnat 0 = Zero
 | intnat n = Suc(intnat(n-1));
-intnat(3);                       (* val it = Suc (Suc (Suc Zero)) : Nat *)
+intnat(3);

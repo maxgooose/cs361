@@ -1,5 +1,5 @@
 Standard ML of New Jersey [Version 2026.3; 64-bit; October 19, 2026]
 [opening errors/slide14_sqrt.sml]
-errors/slide14_sqrt.sml:5.1-5.5 Error: unbound variable or constructor: sqrt
-errors/slide14_sqrt.sml:5.1-5.10 Warning: type vars not generalized because of
+errors/slide14_sqrt.sml:2.1-2.5 Error: unbound variable or constructor: sqrt
+errors/slide14_sqrt.sml:2.1-2.10 Warning: type vars not generalized because of
    value restriction are instantiated to dummy types (X1,X2,...)

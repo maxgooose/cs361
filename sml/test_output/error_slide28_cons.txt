@@ -1,6 +1,6 @@
 Standard ML of New Jersey [Version 2026.3; 64-bit; October 19, 2026]
 [opening errors/slide28_cons.sml]
-errors/slide28_cons.sml:3.1-3.11 Error: operator and operand do not agree [overload - bad instantiation]
+errors/slide28_cons.sml:2.1-2.11 Error: operator and operand do not agree [overload - bad instantiation]
   operator domain: 'Z[INT] list * 'Z[INT] list list
   operand:         'Z[INT] list * 'Y[INT] list
   in expression:

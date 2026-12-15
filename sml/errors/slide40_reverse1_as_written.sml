@@ -1,8 +1,5 @@
-(* slide 40: reverse1 exactly as written, after the reverse of the
-   same slide. The slide gives reverse1 the type 'a list -> 'a list.
-   SML infers ''a list -> ''a list, because the second clause calls
-   reverse and not reverse1. The call on a list of reals is added to
-   show that it is still refused. *)
+(* slide40_reverse1_as_written.sml, slide 40: reverse1 as on the slide still
+   refuses a list of reals. The call at the end is mine. *)
 fun reverse(L) =
 if L = nil then nil
 else reverse(tl(L)) @ [hd(L)];

@@ -1,3 +1,2 @@
-(* slide 24: all objects in a list must be of the same type.
-   The slide shows  Error: operator and operand don't agree. *)
+(* slide24_mixed_list.sml, slide 24: elements of different types *)
 [1,[2]];

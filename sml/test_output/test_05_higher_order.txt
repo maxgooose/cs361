@@ -1,7 +1,7 @@
 Standard ML of New Jersey [Version 2026.3; 64-bit; October 19, 2026]
 [opening tests/test_05_higher_order.sml]
 [opening tests/check.sml]
-tests/check.sml:11.20 Warning: calling polyEqual
+tests/check.sml:5.20 Warning: calling polyEqual
 val check = <fn> : (''a -> string) -> string * ''a * ''a -> unit
 val showString = <fn> : string -> string
 val showList = <fn> : ('a -> string) -> 'a list -> string
@@ -17,13 +17,13 @@ val checkReal = <fn> : string * real * real -> unit
 val section = <fn> : string -> unit
 val it = () : unit
 [opening 05_higher_order.sml]
-05_higher_order.sml:9.10 Warning: calling polyEqual
+05_higher_order.sml:5.10 Warning: calling polyEqual
 val apply = <fn> : (''a -> 'b) * ''a list -> 'b list
 val square = <fn> : int -> int
 val it = [4,9,16] : int list
 val double = <fn> : int -> int
 val it = [2,6,10,14] : int list
-05_higher_order.sml:25.6 Warning: calling polyEqual
+05_higher_order.sml:20.6 Warning: calling polyEqual
 val apply = <fn> : (''a -> 'b) * ''a list -> 'b list
 val exp = <fn> : int * int -> int
 val exp1 = <fn> : int -> int -> int

@@ -1,9 +1,5 @@
-% Slide 40: the two clauses of append exactly as they are written.
-% The first one is called append and the second one append1, so
-% - append1 has no clause for [] and never succeeds,
-% - the append/3 of this file replaces the built-in one and only
-%   knows the case [].
-% The query of the slide has no answer with either name.
+% slide40_append_as_written.pl
+% Slide 40 as written: the two clauses have different names, so no answer.
 append([],X,X).
 append1([H|T],Y,[H|Z]) :- append1(T,Y,Z).
 

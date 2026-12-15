@@ -1,14 +1,9 @@
-% Tests for 04_functions_and_recursion.pl (slides 32 to 37).
-% Run from the prolog folder:
-%   swipl -q -g halt tests/test_04_functions_and_recursion.pl
-
+% Tests for 04_functions_and_recursion.pl
 :- consult(check).
 :- consult('../04_functions_and_recursion').
 
 :- section("is and the predefined functions (slide 32)").
-% slide 32: X is 4+5.
 :- test_all(X, X is 4+5, [9]).
-% slide 32: X is sin(pi/2).
 :- test_all(X, X is sin(pi/2), [1.0]).
 :- test_all(X, X is 7-2, [5]).
 :- test_all(X, X is 3*4, [12]).
@@ -28,14 +23,12 @@
 :- test_all(X, X is tan(0), [0.0]).
 :- test_all(X, X is log(1), [0.0]).
 :- test_all(X, X is exp(0), [1.0]).
-% random(10) is a different number at each run, between 0 and 9
 :- test_true((X is random(10), X >= 0, X =< 9)).
-% is computes the right side only, = does not compute at all
+% is computes the right side only, = does not compute
 :- test_true(9 is 4+5).
 :- test_false(8 is 4+5).
 :- test_false(4+5 is 9).
 :- test_all(X, X = 4+5, [4+5]).
-% the right side must be known, and dividing by 0 is an error
 :- test_error(_ is _ + 1).
 :- test_error(_ is 1/0).
 
@@ -45,7 +38,6 @@
 :- test_false(3 =:= 4).
 :- test_true(3 =\= 4).
 :- test_false(4+5 =\= 9).
-% \== compares the terms, it does not compute
 :- test_true(a \== b).
 :- test_false(a \== a).
 :- test_true(4+5 \== 9).
@@ -60,7 +52,6 @@
 :- test_error(_ > 1).
 
 :- section("checking the types (slide 32)").
-% slide 32: number(5)
 :- test_true(number(5)).
 :- test_true(number(2.5)).
 :- test_false(number(a)).
@@ -88,9 +79,8 @@
 :- test_all(Y, f(1, Y), [5]).
 :- test_all(Y, f(7, Y), [5]).
 :- test_all(Y, f(2.5, Y), [5]).
+% no answer for a negative x because of X>0
 :- test_all(Y, f(-3, Y), []).
-:- note("the formula says else 5, but the rule asks for X>0, so there is no answer for a negative x").
-% 0.0 is not the same term as 0 and it is not > 0
 :- test_all(Y, f(0.0, Y), []).
 :- test_true(f(0, 1)).
 :- test_false(f(0, 5)).
@@ -98,7 +88,6 @@
 :- test_false(f(3, 1)).
 :- test_false(f(3, 4)).
 :- test_all(X, f(X, 1), [0]).
-% X>0 needs a number
 :- test_error(f(_, 5)).
 :- test_error(f(a, _)).
 
@@ -116,7 +105,6 @@
 :- test_error(g(_, 6)).
 
 :- section("speaks/2 (slide 34)").
-% the 4 facts
 :- test_true(speaks(allen, russian)).
 :- test_true(speaks(bob, english)).
 :- test_true(speaks(mary, russian)).
@@ -131,23 +119,17 @@
                                 mary-russian, mary-english]).
 
 :- section("talkswith/2 (slides 34, 36, 37)").
-% slide 34: how to know who talks with who?
+% slide 34: who talks with who?
 :- test_all(X-Y, talkswith(X, Y), [allen-mary, bob-mary,
                                    mary-allen, mary-bob]).
-% slide 36: talkswith(bob,allen) fails
+% slide 36: talkswith(bob,allen) and its steps
 :- test_false(talkswith(bob, allen)).
-% slide 36, steps 1 and 2: speaks(bob, L) gives L = english
 :- test_all(L, speaks(bob, L), [english]).
-% slide 36, steps 3 and 4: speaks(allen, english) fails
 :- test_false(speaks(allen, english)).
-% slide 37: talkswith(Who,allen)
+% slide 37: talkswith(Who,allen) and its steps
 :- test_all(Who, talkswith(Who, allen), [mary]).
-:- note("the drawing of slide 37 stops at the first try, Who = allen, which fails. Prolog goes on and finds Who = mary").
-% slide 37, steps 1 and 2: the first answer of speaks(Who, L)
 :- test_all(Who-L, once(speaks(Who, L)), [allen-russian]).
-% slide 37, steps 3 and 4: speaks(allen, russian) is true
 :- test_all(L, speaks(allen, L), [russian]).
-% slide 37, steps 5 and 6: Who \= allen fails when Who = allen
 :- test_false(allen \= allen).
 :- test_true(mary \= allen).
 :- test_true(talkswith(allen, mary)).
@@ -155,7 +137,6 @@
 :- test_true(talkswith(bob, mary)).
 :- test_true(talkswith(mary, bob)).
 :- test_false(talkswith(allen, bob)).
-% nobody talks with himself
 :- test_false(talkswith(mary, mary)).
 :- test_false(talkswith(allen, allen)).
 :- test_all(Who, talkswith(mary, Who), [allen, bob]).
@@ -163,7 +144,7 @@
 :- test_all(Who, talkswith(Who, sue), []).
 
 :- section("factorial/2 (slides 34, 35)").
-% slide 35: factorial(4, X) and the 5 Exit lines of its trace
+% slide 35: factorial(4, X) and the Exit lines of the trace
 :- test_all(X, factorial(4, X), [24]).
 :- test_true(factorial(0, 1)).
 :- test_true(factorial(1, 1)).
@@ -176,14 +157,12 @@
 :- test_all(X, factorial(3, X), [6]).
 :- test_all(X, factorial(5, X), [120]).
 :- test_all(X, factorial(10, X), [3628800]).
-% integers have no limit
 :- test_all(X, factorial(25, X), [15511210043330985984000000]).
 :- test_false(factorial(4, 25)).
 :- test_false(factorial(0, 0)).
-% N>0 stops a negative number
 :- test_all(X, factorial(-1, X), []).
 :- test_all(X, factorial(2.5, X), []).
-% N>0 needs a number, so N cannot be found from the result
+% N cannot be found from the result
 :- test_error(factorial(_, 24)).
 
 :- section("fib/2 (slide 34)").

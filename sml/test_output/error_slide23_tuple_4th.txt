@@ -1,10 +1,10 @@
 Standard ML of New Jersey [Version 2026.3; 64-bit; October 19, 2026]
 [opening errors/slide23_tuple_4th.sml]
 val t3 = (7,8.0,"nine") : int * real * string
-errors/slide23_tuple_4th.sml:4.1-4.7 Error: operator and operand do not agree [record labels]
+errors/slide23_tuple_4th.sml:3.1-3.7 Error: operator and operand do not agree [record labels]
   operator domain: {4:'Y; 'Z}
   operand:         int * real * string
   in expression:
     (fn {4=4,...} => 4) t3
-errors/slide23_tuple_4th.sml:4.1-4.7 Warning: type vars not generalized because of
+errors/slide23_tuple_4th.sml:3.1-3.7 Warning: type vars not generalized because of
    value restriction are instantiated to dummy types (X1,X2,...)

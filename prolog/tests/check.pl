@@ -1,51 +1,24 @@
-% check.pl
-% The small helpers used by every test file. A test is one line of a
-% test file and prints one line:
-%   PASS | the query | got ... | expected ...
-% or the same line starting with FAIL.
-%
-%   test_true(Goal)           Goal must succeed
-%   test_false(Goal)          Goal must fail
-%   test_error(Goal)          Goal must stop with an error
-%   test_all(X, Goal, List)   all the answers for X, in the order Prolog
-%                             finds them: findall(X, Goal, Answers)
-%                             gives List
+% check.pl: every test prints PASS or FAIL, the query, what came back and what was expected.
+% The variables of the query are printed as A, B, C (numbervars does that).
 
-test_true(Goal)  :- outcome(Goal, Got), check(Goal, Got, true).
-test_false(Goal) :- outcome(Goal, Got), check(Goal, Got, false).
-test_error(Goal) :- outcome(Goal, Got), check(Goal, Got, error).
+test_true(Goal)  :- run(Goal, Got), report(Goal, Got, true).
+test_false(Goal) :- run(Goal, Got), report(Goal, Got, false).
+test_error(Goal) :- run(Goal, Got), report(Goal, Got, error).
 
-% '$VAR'('Answers') is printed as the variable Answers
+run(Goal, Got) :-
+    catch(( \+ Goal -> Got = false ; Got = true ), _, Got = error).
+
+report(Goal, Got, Expected) :-
+    ( Got == Expected -> Result = 'PASS' ; Result = 'FAIL' ),
+    numbervars(Goal, 0, _),
+    format("~w | ~q | got ~w | expected ~w~n", [Result, Goal, Got, Expected]).
+
+% test_all collects all the answers for X with findall
 test_all(X, Goal, Expected) :-
     findall(X, Goal, Got),
-    check(findall(X, Goal, '$VAR'('Answers')), Got, Expected).
+    ( Got == Expected -> Result = 'PASS' ; Result = 'FAIL' ),
+    numbervars(X-Goal, 0, _),
+    format("~w | all ~q for ~q | got ~q | expected ~q~n",
+           [Result, X, Goal, Got, Expected]).
 
-% outcome(Goal, Got): Got is true, false or error.
-% \+ \+ runs Goal without keeping its bindings, so the query can still
-% be printed the way it was written.
-outcome(Goal, Got) :-
-    catch(( \+ \+ Goal -> Got = true ; Got = false ), _, Got = error).
-
-check(Query, Got, Expected) :-
-    ( Got == Expected -> Verdict = 'PASS' ; Verdict = 'FAIL' ),
-    write(Verdict), write(' | '), show(Query),
-    write(' | got '), show(Got),
-    write(' | expected '), show(Expected), nl.
-
-% show(Term): print Term with the variable names used in the test file
-% (X, Who, Ans). A variable without a name is printed as _.
-show(Term) :-
-    prolog_load_context(variable_names, Names),
-    \+ \+ ( maplist(use_name, Names),
-            term_variables(Term, Others),
-            maplist(=('$VAR'('_')), Others),
-            write_term(Term, [numbervars(true), quoted(true),
-                              spacing(next_argument)]) ).
-
-use_name(Name = Var) :- ignore(Var = '$VAR'(Name)).
-
-% heading printed before the tests of one predicate
 section(Name) :- format("~n--- ~w ---~n", [Name]).
-
-% remark printed under a test
-note(Text) :- format("note: ~w~n", [Text]).

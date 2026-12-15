@@ -1,13 +1,10 @@
-(* 07_binary_trees.sml
-   SML slides 48 to 55: binary trees, lookup, the three traversals,
-   and the "SML code" listing at the end of the slides.
-   Run:  sml 07_binary_trees.sml *)
+(* 07_binary_trees.sml: slides 48 to 55 *)
 
-(* slide 48: a tree is empty or a value with a left and a right subtree *)
+(* slide 48: datatype BinaryTree *)
 datatype 'a BinaryTree = btempty |
  bt of 'a * 'a BinaryTree * 'a BinaryTree ;
 
-(* slide 48 *)
+(* slide 48: a tree of ints *)
 val Tree = bt(2,btempty,
               bt(3,btempty,
                    bt(7,bt(6,bt(5,btempty,btempty),
@@ -16,21 +13,20 @@ val Tree = bt(2,btempty,
               )
            );
 
-(* slide 49: lookup in a binary search tree.
-   slide type  int BinaryTree * int -> bool *)
+(* slide 49: lookup *)
 fun lookup (btempty,_) = false
 |   lookup(bt(root:int,left,right),x:int) =
      if (x = root) then true
      else (if (x <= root) then lookup(left,x)
           else lookup(right,x) );
 
-lookup(Tree,6);          (* val it = true : bool *)
-lookup(Tree,1);          (* val it = false : bool *)
-lookup(Tree,9);          (* val it = false : bool *)
-lookup(Tree,8);          (* val it = true : bool *)
-lookup(btempty,6);       (* val it = false : bool *)
+lookup(Tree,6);
+lookup(Tree,1);
+lookup(Tree,9);
+lookup(Tree,8);
+lookup(btempty,6);
 
-(* slide 50: only the order of the recursive calls changes *)
+(* slide 50: the three traversals *)
 fun inorder (btempty) = []
 |  inorder(bt(root:'a,left,right)) =
 inorder(left) @ (root ::  inorder(right));
@@ -44,7 +40,7 @@ fun postorder (btempty) = []
 (postorder(left) @ postorder(right)) @ (root ::
 []);
 
-(* slide 51: the tree of (2+5)*(3*4) + 1*6 *)
+(* slide 51: expression tree *)
 val Expression =
 bt("+",
    bt("*",
@@ -58,23 +54,15 @@ bt("+",
        bt("1",btempty,btempty),
        bt("6",btempty,btempty) ) );
 
-(* slides 51 and 52 *)
-inorder(Expression);     (* ["2","+","5","*","3","*","4","+","1","*","6"] *)
-preorder(Expression);    (* ["+","*","+","2","5","*","3","4","*","1","6"] *)
-postorder(Expression);   (* ["2","5","+","3","4","*","*","1","6","*","+"] *)
+(* slides 51 and 52: traversals of Expression *)
+inorder(Expression);
+preorder(Expression);
+postorder(Expression);
 
 
-(* slides 53 to 55: the "SML code" listing *)
+(* slide 53: Binary tree processing *)
 
-(* Binary tree processing *)
-
-(* slide 53 repeats the datatype of slide 48:
-
-   datatype 'a BinaryTree = btempty |
-   bt of 'a * 'a BinaryTree * 'a BinaryTree ;
-
-   Not declared a second time: that would make a new type, and lookup
-   and the traversals above would not accept the trees built below. *)
+(* slide 53: the datatype of slide 48 is shown again, not declared twice here *)
 
 fun left_subtree btempty = btempty
 | left_subtree(bt(_,left,_)) = left;
@@ -88,7 +76,7 @@ fun label btempty = raise label_has_nil_argument
 | label(bt(value,_,_)) = value;
 
 
-(* Sample binary trees *)
+(* slides 53 and 54: Sample binary trees *)
 
 val Tree = bt(2,btempty,
 bt(3,btempty,
@@ -98,7 +86,6 @@ bt(8,btempty,btempty))
 )
 );
 
-(* slide 54 *)
 val Tree1 = bt(3,btempty,btempty);
 
 val Tree2 = bt(5,bt(1,btempty,btempty),btempty);
@@ -128,7 +115,7 @@ bt("*",
 bt("1",btempty,btempty),
 bt("6",btempty,btempty) ) );
 
-(* slides 54 and 55 *)
+(* slides 54 and 55: calls *)
 lookup(Tree,6);
 lookup(Tree,1);
 lookup(Tree,8);

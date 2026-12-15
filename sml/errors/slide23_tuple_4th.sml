@@ -1,4 +1,3 @@
-(* slide 23: #4 applied to a tuple with 3 components.
-   The slide shows  Error: operator and operand don't agree. *)
+(* slide23_tuple_4th.sml, slide 23: t3 has no 4th component *)
 val t3 = (7,8.0,"nine");
 #4(t3);

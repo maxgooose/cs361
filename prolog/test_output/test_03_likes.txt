@@ -4,29 +4,29 @@ PASS | consult('../03_likes') | got true | expected true
 PASS | ['../03_likes'] | got true | expected true
 
 --- likes/2 (slides 29, 30) ---
-PASS | likes(john, mary) | got true | expected true
-PASS | likes(mary, sue) | got true | expected true
-PASS | likes(mary, tom) | got true | expected true
-PASS | findall(X, likes(mary, X), Answers) | got [sue, tom] | expected [sue, tom]
-PASS | findall(X, likes(john, X), Answers) | got [mary] | expected [mary]
-PASS | findall(X, likes(X, mary), Answers) | got [john] | expected [john]
-PASS | findall(X, likes(X, tom), Answers) | got [mary] | expected [mary]
-PASS | findall(X, likes(sue, X), Answers) | got [] | expected []
-PASS | findall(X, likes(X, john), Answers) | got [] | expected []
-PASS | findall(X-Y, likes(X, Y), Answers) | got [john-mary, mary-sue, mary-tom] | expected [john-mary, mary-sue, mary-tom]
-PASS | findall(X, likes(X, X), Answers) | got [] | expected []
-PASS | likes(mary, john) | got false | expected false
-PASS | likes(sue, mary) | got false | expected false
-PASS | likes(tom, tom) | got false | expected false
-PASS | findall(X-Z, (likes(X, Y), likes(Y, Z)), Answers) | got [john-sue, john-tom] | expected [john-sue, john-tom]
+PASS | likes(john,mary) | got true | expected true
+PASS | likes(mary,sue) | got true | expected true
+PASS | likes(mary,tom) | got true | expected true
+PASS | all A for likes(mary,A) | got [sue,tom] | expected [sue,tom]
+PASS | all A for likes(john,A) | got [mary] | expected [mary]
+PASS | all A for likes(A,mary) | got [john] | expected [john]
+PASS | all A for likes(A,tom) | got [mary] | expected [mary]
+PASS | all A for likes(sue,A) | got [] | expected []
+PASS | all A for likes(A,john) | got [] | expected []
+PASS | all A-B for likes(A,B) | got [john-mary,mary-sue,mary-tom] | expected [john-mary,mary-sue,mary-tom]
+PASS | all A for likes(A,A) | got [] | expected []
+PASS | likes(mary,john) | got false | expected false
+PASS | likes(sue,mary) | got false | expected false
+PASS | likes(tom,tom) | got false | expected false
+PASS | all A-B for likes(A,C),likes(C,B) | got [john-sue,john-tom] | expected [john-sue,john-tom]
 
 --- variables, constants, closed world (slides 30, 31) ---
-PASS | likes(mary, john) | got false | expected false
-PASS | findall(John, likes(mary, John), Answers) | got [sue, tom] | expected [sue, tom]
-PASS | likes(mary, _) | got true | expected true
-PASS | likes(_, tom) | got true | expected true
-PASS | likes(_, _) | got true | expected true
-PASS | likes(tom, _) | got false | expected false
-PASS | likes(_, john) | got false | expected false
-PASS | likes(john, tom) | got false | expected false
-PASS | likes(john, sue) | got false | expected false
+PASS | likes(mary,john) | got false | expected false
+PASS | all A for likes(mary,A) | got [sue,tom] | expected [sue,tom]
+PASS | likes(mary,A) | got true | expected true
+PASS | likes(A,tom) | got true | expected true
+PASS | likes(A,B) | got true | expected true
+PASS | likes(tom,A) | got false | expected false
+PASS | likes(A,john) | got false | expected false
+PASS | likes(john,tom) | got false | expected false
+PASS | likes(john,sue) | got false | expected false

@@ -1,9 +1,8 @@
-(* Tests for 06_datatypes.sml (slides 46 and 47).
-   Run from the sml folder:  sml tests/test_06_datatypes.sml *)
+(* tests for 06_datatypes.sml, run from the sml folder *)
 use "tests/check.sml";
 use "06_datatypes.sml";
 
-(* prints a Nat. Nat has no real in it, so two Nats can be compared with = *)
+(* to print a Nat *)
 fun showNat Zero = "Zero"
   | showNat (Suc(n)) = "Suc(" ^ showNat n ^ ")";
 val checkNat = check showNat;
@@ -42,10 +41,10 @@ val _ = checkInt ("natint(Suc(Zero))", natint(Suc(Zero)), 1);
 val _ = checkInt ("natint(six)", natint(six), 6);
 val _ = checkInt ("natint(intnat(10))", natint(intnat(10)), 10);
 
+(* no negative argument: it would never get to 0 *)
 val _ = section "intnat (slide 47)";
 val _ = checkNat ("intnat(3)", intnat(3), Suc(Suc(Suc(Zero))));
 val _ = checkNat ("intnat(0)", intnat(0), Zero);
 val _ = checkNat ("intnat(1)", intnat(1), Suc(Zero));
 val _ = checkNat ("intnat(6)", intnat(6), six);
 val _ = checkNat ("intnat(natint(two))", intnat(natint(two)), two);
-(* not called with a negative number: the pattern 0 is never reached *)

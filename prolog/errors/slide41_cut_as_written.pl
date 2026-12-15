@@ -1,5 +1,4 @@
-% Slide 41: the version of f with the cut exactly as it is written.
-% SWI-Prolog gives a syntax error for the second line: a body is
-% expected after :- and there is none.
+% slide41_cut_as_written.pl
+% Slide 41 as written: the second line is a syntax error.
 f(0,1) :- !.
 f(X,5) :-.

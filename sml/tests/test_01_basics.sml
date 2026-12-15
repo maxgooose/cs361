@@ -1,5 +1,4 @@
-(* Tests for 01_basics.sml (slides 7, 13 to 16).
-   Run from the sml folder:  sml tests/test_01_basics.sml *)
+(* tests for 01_basics.sml, run from the sml folder *)
 use "tests/check.sml";
 use "01_basics.sml";
 
@@ -19,7 +18,6 @@ val _ = checkReal ("Math.sqrt(2.0)", Math.sqrt(2.0), 1.41421356237309);
 val _ = checkReal ("Math.sqrt(0.0)", Math.sqrt(0.0), 0.0);
 val _ = checkReal ("Math.sqrt(1.0)", Math.sqrt(1.0), 1.0);
 val _ = checkReal ("Math.sqrt(4.0)", Math.sqrt(4.0), 2.0);
-(* the square root of a negative number is not a number *)
 val _ = checkBool ("Real.isNan(Math.sqrt(~1.0))", Real.isNan(Math.sqrt(~1.0)), true);
 val _ = checkBool ("not(true)", not(true), false);
 val _ = checkBool ("not(false)", not(false), true);

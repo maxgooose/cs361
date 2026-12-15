@@ -1,9 +1,8 @@
-(* Tests for 07_binary_trees.sml (slides 48 to 55).
-   Run from the sml folder:  sml tests/test_07_binary_trees.sml *)
+(* tests for 07_binary_trees.sml, run from the sml folder *)
 use "tests/check.sml";
 use "07_binary_trees.sml";
 
-(* prints a tree of ints the way it is typed *)
+(* to print a tree of ints *)
 fun showTree btempty = "btempty"
   | showTree (bt(v,l,r)) =
     "bt(" ^ Int.toString v ^ "," ^ showTree l ^ "," ^ showTree r ^ ")";
@@ -17,12 +16,10 @@ val _ = checkBool ("lookup(Tree,1)", lookup(Tree,1), false);
 val _ = checkBool ("lookup(Tree,9)", lookup(Tree,9), false);
 val _ = checkBool ("lookup(Tree,8)", lookup(Tree,8), true);
 val _ = checkBool ("lookup(btempty,6)", lookup(btempty,6), false);
-(* the root, the inner nodes and the deepest leaf *)
 val _ = checkBool ("lookup(Tree,2)", lookup(Tree,2), true);
 val _ = checkBool ("lookup(Tree,3)", lookup(Tree,3), true);
 val _ = checkBool ("lookup(Tree,7)", lookup(Tree,7), true);
 val _ = checkBool ("lookup(Tree,5)", lookup(Tree,5), true);
-(* keys that are not in the tree: between two keys, 0, negative *)
 val _ = checkBool ("lookup(Tree,4)", lookup(Tree,4), false);
 val _ = checkBool ("lookup(Tree,0)", lookup(Tree,0), false);
 val _ = checkBool ("lookup(Tree,~1)", lookup(Tree,~1), false);
@@ -87,6 +84,7 @@ val _ = checkTree ("right_subtree(right_subtree(Tree))", right_subtree(right_sub
 val _ = checkTree ("bt(label(Tree3),left_subtree(Tree3),right_subtree(Tree3))",
                    bt(label(Tree3),left_subtree(Tree3),right_subtree(Tree3)), Tree3);
 
+(* the last two tests check that the exception is raised for an empty tree *)
 val _ = section "label (slide 53)";
 val _ = checkInt ("label(Tree)", label(Tree), 2);
 val _ = checkInt ("label(Tree1)", label(Tree1), 3);
@@ -96,7 +94,6 @@ val _ = checkString ("label(Tree4)", label(Tree4), "*");
 val _ = checkString ("label(Expression)", label(Expression), "+");
 val _ = checkInt ("label(left_subtree(Tree3))", label(left_subtree(Tree3)), 4);
 val _ = checkInt ("label(right_subtree(Tree))", label(right_subtree(Tree)), 3);
-(* the empty tree has no label: the exception of the slide is raised *)
 val _ = checkString ("label(btempty)",
                      (Int.toString (label(emptyInts))
                       handle label_has_nil_argument => "raised label_has_nil_argument"),

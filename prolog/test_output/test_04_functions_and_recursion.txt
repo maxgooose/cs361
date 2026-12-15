@@ -1,32 +1,32 @@
 
 --- is and the predefined functions (slide 32) ---
-PASS | findall(X, X is 4+5, Answers) | got [9] | expected [9]
-PASS | findall(X, X is sin(pi/2), Answers) | got [1.0] | expected [1.0]
-PASS | findall(X, X is 7-2, Answers) | got [5] | expected [5]
-PASS | findall(X, X is 3*4, Answers) | got [12] | expected [12]
-PASS | findall(X, X is 7/2, Answers) | got [3.5] | expected [3.5]
-PASS | findall(X, X is 6/2, Answers) | got [3] | expected [3]
-PASS | findall(X, X is 2^10, Answers) | got [1024] | expected [1024]
-PASS | findall(X, X is 2^0, Answers) | got [1] | expected [1]
-PASS | findall(X, X is 7 mod 3, Answers) | got [1] | expected [1]
-PASS | findall(X, X is abs(-3), Answers) | got [3] | expected [3]
-PASS | findall(X, X is min(2, 5), Answers) | got [2] | expected [2]
-PASS | findall(X, X is max(2, 5), Answers) | got [5] | expected [5]
-PASS | findall(X, X is sign(-8), Answers) | got [-1] | expected [-1]
-PASS | findall(X, X is sign(0), Answers) | got [0] | expected [0]
-PASS | findall(X, X is sqrt(16), Answers) | got [4.0] | expected [4.0]
-PASS | findall(X, X is sin(0), Answers) | got [0.0] | expected [0.0]
-PASS | findall(X, X is cos(0), Answers) | got [1.0] | expected [1.0]
-PASS | findall(X, X is tan(0), Answers) | got [0.0] | expected [0.0]
-PASS | findall(X, X is log(1), Answers) | got [0.0] | expected [0.0]
-PASS | findall(X, X is exp(0), Answers) | got [1.0] | expected [1.0]
-PASS | X is random(10), X>=0, X=<9 | got true | expected true
+PASS | all A for A is 4+5 | got [9] | expected [9]
+PASS | all A for A is sin(pi/2) | got [1.0] | expected [1.0]
+PASS | all A for A is 7-2 | got [5] | expected [5]
+PASS | all A for A is 3*4 | got [12] | expected [12]
+PASS | all A for A is 7/2 | got [3.5] | expected [3.5]
+PASS | all A for A is 6/2 | got [3] | expected [3]
+PASS | all A for A is 2^10 | got [1024] | expected [1024]
+PASS | all A for A is 2^0 | got [1] | expected [1]
+PASS | all A for A is 7 mod 3 | got [1] | expected [1]
+PASS | all A for A is abs(-3) | got [3] | expected [3]
+PASS | all A for A is min(2,5) | got [2] | expected [2]
+PASS | all A for A is max(2,5) | got [5] | expected [5]
+PASS | all A for A is sign(-8) | got [-1] | expected [-1]
+PASS | all A for A is sign(0) | got [0] | expected [0]
+PASS | all A for A is sqrt(16) | got [4.0] | expected [4.0]
+PASS | all A for A is sin(0) | got [0.0] | expected [0.0]
+PASS | all A for A is cos(0) | got [1.0] | expected [1.0]
+PASS | all A for A is tan(0) | got [0.0] | expected [0.0]
+PASS | all A for A is log(1) | got [0.0] | expected [0.0]
+PASS | all A for A is exp(0) | got [1.0] | expected [1.0]
+PASS | A is random(10),A>=0,A=<9 | got true | expected true
 PASS | 9 is 4+5 | got true | expected true
 PASS | 8 is 4+5 | got false | expected false
 PASS | 4+5 is 9 | got false | expected false
-PASS | findall(X, X=4+5, Answers) | got [4+5] | expected [4+5]
-PASS | _ is _+1 | got error | expected error
-PASS | _ is 1/0 | got error | expected error
+PASS | all A for A=4+5 | got [4+5] | expected [4+5]
+PASS | A is B+1 | got error | expected error
+PASS | A is 1/0 | got error | expected error
 
 --- comparisons (slide 32) ---
 PASS | 4+5=:=9 | got true | expected true
@@ -45,18 +45,18 @@ PASS | 2>=2 | got true | expected true
 PASS | 1>=2 | got false | expected false
 PASS | 2=<2 | got true | expected true
 PASS | 3=<2 | got false | expected false
-PASS | _>1 | got error | expected error
+PASS | A>1 | got error | expected error
 
 --- checking the types (slide 32) ---
 PASS | number(5) | got true | expected true
 PASS | number(2.5) | got true | expected true
 PASS | number(a) | got false | expected false
 PASS | number("5") | got false | expected false
-PASS | var(_) | got true | expected true
+PASS | var(A) | got true | expected true
 PASS | var(a) | got false | expected false
-PASS | X=1, var(X) | got false | expected false
+PASS | A=1,var(A) | got false | expected false
 PASS | nonvar(a) | got true | expected true
-PASS | nonvar(_) | got false | expected false
+PASS | nonvar(A) | got false | expected false
 PASS | integer(3) | got true | expected true
 PASS | integer(2.5) | got false | expected false
 PASS | integer(a) | got false | expected false
@@ -65,108 +65,106 @@ PASS | float(3) | got false | expected false
 PASS | atom(john) | got true | expected true
 PASS | atom("Hello") | got false | expected false
 PASS | atom(5) | got false | expected false
-PASS | atom(_) | got false | expected false
+PASS | atom(A) | got false | expected false
 PASS | string("Hello") | got true | expected true
 PASS | string(hello) | got false | expected false
 PASS | string(5) | got false | expected false
 
 --- f/2 (slide 33) ---
-PASS | findall(Y, f(0, Y), Answers) | got [1] | expected [1]
-PASS | findall(Y, f(1, Y), Answers) | got [5] | expected [5]
-PASS | findall(Y, f(7, Y), Answers) | got [5] | expected [5]
-PASS | findall(Y, f(2.5, Y), Answers) | got [5] | expected [5]
-PASS | findall(Y, f(-3, Y), Answers) | got [] | expected []
-note: the formula says else 5, but the rule asks for X>0, so there is no answer for a negative x
-PASS | findall(Y, f(0.0, Y), Answers) | got [] | expected []
-PASS | f(0, 1) | got true | expected true
-PASS | f(0, 5) | got false | expected false
-PASS | f(3, 5) | got true | expected true
-PASS | f(3, 1) | got false | expected false
-PASS | f(3, 4) | got false | expected false
-PASS | findall(X, f(X, 1), Answers) | got [0] | expected [0]
-PASS | f(_, 5) | got error | expected error
-PASS | f(a, _) | got error | expected error
+PASS | all A for f(0,A) | got [1] | expected [1]
+PASS | all A for f(1,A) | got [5] | expected [5]
+PASS | all A for f(7,A) | got [5] | expected [5]
+PASS | all A for f(2.5,A) | got [5] | expected [5]
+PASS | all A for f(-3,A) | got [] | expected []
+PASS | all A for f(0.0,A) | got [] | expected []
+PASS | f(0,1) | got true | expected true
+PASS | f(0,5) | got false | expected false
+PASS | f(3,5) | got true | expected true
+PASS | f(3,1) | got false | expected false
+PASS | f(3,4) | got false | expected false
+PASS | all A for f(A,1) | got [0] | expected [0]
+PASS | f(A,5) | got error | expected error
+PASS | f(a,A) | got error | expected error
 
 --- g/2 (slide 33) ---
-PASS | findall(Y, g(0, Y), Answers) | got [0] | expected [0]
-PASS | findall(Y, g(1, Y), Answers) | got [2] | expected [2]
-PASS | findall(Y, g(3, Y), Answers) | got [6] | expected [6]
-PASS | findall(Y, g(-4, Y), Answers) | got [-8] | expected [-8]
-PASS | findall(Y, g(2.5, Y), Answers) | got [5.0] | expected [5.0]
-PASS | findall(Y, g(1000000, Y), Answers) | got [2000000] | expected [2000000]
-PASS | g(3, 6) | got true | expected true
-PASS | g(3, 7) | got false | expected false
-PASS | g(0, 1) | got false | expected false
-PASS | g(_, 6) | got error | expected error
+PASS | all A for g(0,A) | got [0] | expected [0]
+PASS | all A for g(1,A) | got [2] | expected [2]
+PASS | all A for g(3,A) | got [6] | expected [6]
+PASS | all A for g(-4,A) | got [-8] | expected [-8]
+PASS | all A for g(2.5,A) | got [5.0] | expected [5.0]
+PASS | all A for g(1000000,A) | got [2000000] | expected [2000000]
+PASS | g(3,6) | got true | expected true
+PASS | g(3,7) | got false | expected false
+PASS | g(0,1) | got false | expected false
+PASS | g(A,6) | got error | expected error
 
 --- speaks/2 (slide 34) ---
-PASS | speaks(allen, russian) | got true | expected true
-PASS | speaks(bob, english) | got true | expected true
-PASS | speaks(mary, russian) | got true | expected true
-PASS | speaks(mary, english) | got true | expected true
-PASS | speaks(bob, russian) | got false | expected false
-PASS | speaks(mary, spanish) | got false | expected false
-PASS | findall(L, speaks(mary, L), Answers) | got [russian, english] | expected [russian, english]
-PASS | findall(P, speaks(P, russian), Answers) | got [allen, mary] | expected [allen, mary]
-PASS | findall(P, speaks(P, english), Answers) | got [bob, mary] | expected [bob, mary]
-PASS | findall(P, speaks(P, spanish), Answers) | got [] | expected []
-PASS | findall(P-L, speaks(P, L), Answers) | got [allen-russian, bob-english, mary-russian, mary-english] | expected [allen-russian, bob-english, mary-russian, mary-english]
+PASS | speaks(allen,russian) | got true | expected true
+PASS | speaks(bob,english) | got true | expected true
+PASS | speaks(mary,russian) | got true | expected true
+PASS | speaks(mary,english) | got true | expected true
+PASS | speaks(bob,russian) | got false | expected false
+PASS | speaks(mary,spanish) | got false | expected false
+PASS | all A for speaks(mary,A) | got [russian,english] | expected [russian,english]
+PASS | all A for speaks(A,russian) | got [allen,mary] | expected [allen,mary]
+PASS | all A for speaks(A,english) | got [bob,mary] | expected [bob,mary]
+PASS | all A for speaks(A,spanish) | got [] | expected []
+PASS | all A-B for speaks(A,B) | got [allen-russian,bob-english,mary-russian,mary-english] | expected [allen-russian,bob-english,mary-russian,mary-english]
 
 --- talkswith/2 (slides 34, 36, 37) ---
-PASS | findall(X-Y, talkswith(X, Y), Answers) | got [allen-mary, bob-mary, mary-allen, mary-bob] | expected [allen-mary, bob-mary, mary-allen, mary-bob]
-PASS | talkswith(bob, allen) | got false | expected false
-PASS | findall(L, speaks(bob, L), Answers) | got [english] | expected [english]
-PASS | speaks(allen, english) | got false | expected false
-PASS | findall(Who, talkswith(Who, allen), Answers) | got [mary] | expected [mary]
-note: the drawing of slide 37 stops at the first try, Who = allen, which fails. Prolog goes on and finds Who = mary
-PASS | findall(Who-L, once(speaks(Who, L)), Answers) | got [allen-russian] | expected [allen-russian]
-PASS | findall(L, speaks(allen, L), Answers) | got [russian] | expected [russian]
+PASS | all A-B for talkswith(A,B) | got [allen-mary,bob-mary,mary-allen,mary-bob] | expected [allen-mary,bob-mary,mary-allen,mary-bob]
+PASS | talkswith(bob,allen) | got false | expected false
+PASS | all A for speaks(bob,A) | got [english] | expected [english]
+PASS | speaks(allen,english) | got false | expected false
+PASS | all A for talkswith(A,allen) | got [mary] | expected [mary]
+PASS | all A-B for once(speaks(A,B)) | got [allen-russian] | expected [allen-russian]
+PASS | all A for speaks(allen,A) | got [russian] | expected [russian]
 PASS | allen\=allen | got false | expected false
 PASS | mary\=allen | got true | expected true
-PASS | talkswith(allen, mary) | got true | expected true
-PASS | talkswith(mary, allen) | got true | expected true
-PASS | talkswith(bob, mary) | got true | expected true
-PASS | talkswith(mary, bob) | got true | expected true
-PASS | talkswith(allen, bob) | got false | expected false
-PASS | talkswith(mary, mary) | got false | expected false
-PASS | talkswith(allen, allen) | got false | expected false
-PASS | findall(Who, talkswith(mary, Who), Answers) | got [allen, bob] | expected [allen, bob]
-PASS | findall(Who, talkswith(bob, Who), Answers) | got [mary] | expected [mary]
-PASS | findall(Who, talkswith(Who, sue), Answers) | got [] | expected []
+PASS | talkswith(allen,mary) | got true | expected true
+PASS | talkswith(mary,allen) | got true | expected true
+PASS | talkswith(bob,mary) | got true | expected true
+PASS | talkswith(mary,bob) | got true | expected true
+PASS | talkswith(allen,bob) | got false | expected false
+PASS | talkswith(mary,mary) | got false | expected false
+PASS | talkswith(allen,allen) | got false | expected false
+PASS | all A for talkswith(mary,A) | got [allen,bob] | expected [allen,bob]
+PASS | all A for talkswith(bob,A) | got [mary] | expected [mary]
+PASS | all A for talkswith(A,sue) | got [] | expected []
 
 --- factorial/2 (slides 34, 35) ---
-PASS | findall(X, factorial(4, X), Answers) | got [24] | expected [24]
-PASS | factorial(0, 1) | got true | expected true
-PASS | factorial(1, 1) | got true | expected true
-PASS | factorial(2, 2) | got true | expected true
-PASS | factorial(3, 6) | got true | expected true
-PASS | factorial(4, 24) | got true | expected true
-PASS | findall(X, factorial(0, X), Answers) | got [1] | expected [1]
-PASS | findall(X, factorial(1, X), Answers) | got [1] | expected [1]
-PASS | findall(X, factorial(2, X), Answers) | got [2] | expected [2]
-PASS | findall(X, factorial(3, X), Answers) | got [6] | expected [6]
-PASS | findall(X, factorial(5, X), Answers) | got [120] | expected [120]
-PASS | findall(X, factorial(10, X), Answers) | got [3628800] | expected [3628800]
-PASS | findall(X, factorial(25, X), Answers) | got [15511210043330985984000000] | expected [15511210043330985984000000]
-PASS | factorial(4, 25) | got false | expected false
-PASS | factorial(0, 0) | got false | expected false
-PASS | findall(X, factorial(-1, X), Answers) | got [] | expected []
-PASS | findall(X, factorial(2.5, X), Answers) | got [] | expected []
-PASS | factorial(_, 24) | got error | expected error
+PASS | all A for factorial(4,A) | got [24] | expected [24]
+PASS | factorial(0,1) | got true | expected true
+PASS | factorial(1,1) | got true | expected true
+PASS | factorial(2,2) | got true | expected true
+PASS | factorial(3,6) | got true | expected true
+PASS | factorial(4,24) | got true | expected true
+PASS | all A for factorial(0,A) | got [1] | expected [1]
+PASS | all A for factorial(1,A) | got [1] | expected [1]
+PASS | all A for factorial(2,A) | got [2] | expected [2]
+PASS | all A for factorial(3,A) | got [6] | expected [6]
+PASS | all A for factorial(5,A) | got [120] | expected [120]
+PASS | all A for factorial(10,A) | got [3628800] | expected [3628800]
+PASS | all A for factorial(25,A) | got [15511210043330985984000000] | expected [15511210043330985984000000]
+PASS | factorial(4,25) | got false | expected false
+PASS | factorial(0,0) | got false | expected false
+PASS | all A for factorial(-1,A) | got [] | expected []
+PASS | all A for factorial(2.5,A) | got [] | expected []
+PASS | factorial(A,24) | got error | expected error
 
 --- fib/2 (slide 34) ---
-PASS | findall(R, fib(0, R), Answers) | got [1] | expected [1]
-PASS | findall(R, fib(1, R), Answers) | got [1] | expected [1]
-PASS | findall(R, fib(2, R), Answers) | got [2] | expected [2]
-PASS | findall(R, fib(3, R), Answers) | got [3] | expected [3]
-PASS | findall(R, fib(4, R), Answers) | got [5] | expected [5]
-PASS | findall(R, fib(5, R), Answers) | got [8] | expected [8]
-PASS | findall(R, fib(6, R), Answers) | got [13] | expected [13]
-PASS | findall(R, fib(10, R), Answers) | got [89] | expected [89]
-PASS | findall(R, fib(15, R), Answers) | got [987] | expected [987]
-PASS | findall(R, fib(20, R), Answers) | got [10946] | expected [10946]
-PASS | fib(5, 8) | got true | expected true
-PASS | fib(5, 5) | got false | expected false
-PASS | fib(0, 0) | got false | expected false
-PASS | findall(R, fib(-1, R), Answers) | got [] | expected []
-PASS | fib(_, 8) | got error | expected error
+PASS | all A for fib(0,A) | got [1] | expected [1]
+PASS | all A for fib(1,A) | got [1] | expected [1]
+PASS | all A for fib(2,A) | got [2] | expected [2]
+PASS | all A for fib(3,A) | got [3] | expected [3]
+PASS | all A for fib(4,A) | got [5] | expected [5]
+PASS | all A for fib(5,A) | got [8] | expected [8]
+PASS | all A for fib(6,A) | got [13] | expected [13]
+PASS | all A for fib(10,A) | got [89] | expected [89]
+PASS | all A for fib(15,A) | got [987] | expected [987]
+PASS | all A for fib(20,A) | got [10946] | expected [10946]
+PASS | fib(5,8) | got true | expected true
+PASS | fib(5,5) | got false | expected false
+PASS | fib(0,0) | got false | expected false
+PASS | all A for fib(-1,A) | got [] | expected []
+PASS | fib(A,8) | got error | expected error

@@ -1,5 +1,4 @@
-(* Tests for 05_higher_order.sml (slides 41 to 44).
-   Run from the sml folder:  sml tests/test_05_higher_order.sml *)
+(* tests for 05_higher_order.sml, run from the sml folder *)
 use "tests/check.sml";
 use "05_higher_order.sml";
 
@@ -15,6 +14,7 @@ val _ = checkInt ("double(0)", double(0), 0);
 val _ = checkInt ("double(7)", double(7), 14);
 val _ = checkInt ("double(~7)", double(~7), ~14);
 
+(* the last two compare apply with map (slide 43) *)
 val _ = section "apply (slides 41 to 43)";
 val _ = checkIntList ("apply(square,[2,3,4])", apply(square,[2,3,4]), [4,9,16]);
 val _ = checkIntList ("apply(double,[1,3,5,7])", apply(double,[1,3,5,7]), [2,6,10,14]);
@@ -22,18 +22,16 @@ val _ = checkIntList ("apply(square,[])", apply(square,[]), []);
 val _ = checkIntList ("apply(square,[5])", apply(square,[5]), [25]);
 val _ = checkIntList ("apply(double,[~1,0,1])", apply(double,[~1,0,1]), [~2,0,2]);
 val _ = checkBoolList ("apply(not,[true,false])", apply(not,[true,false]), [false,true]);
-(* the result list can have another type than the argument list *)
 val _ = checkIntList ("apply(hd,[[1,2],[3]])", apply(hd,[[1,2],[3]]), [1,3]);
 val _ = checkStringList ("apply(Int.toString,[1,2])", apply(Int.toString,[1,2]), ["1","2"]);
 val _ = checkIntList ("apply(square,apply(double,[1,2]))", apply(square,apply(double,[1,2])), [4,16]);
-(* slide 43: map is the curried version of apply *)
 val _ = checkIntList ("apply(square,[1,2,3]) against map", apply(square,[1,2,3]), map square [1,2,3]);
 val _ = checkIntList ("apply(double,[]) against map", apply(double,[]), map double []);
 
-(* slide 43 gives the type of map as ('a -> 'b) -> 'a list -> 'b list.
-   The next line makes the REPL print it. *)
+(* prints the type of map (slide 43) *)
 map;
 
+(* no negative y: it would never get to 0 *)
 val _ = section "exp (slide 43)";
 val _ = checkInt ("exp(2,0)", exp(2,0), 1);
 val _ = checkInt ("exp(2,1)", exp(2,1), 2);
@@ -45,7 +43,6 @@ val _ = checkInt ("exp(0,0)", exp(0,0), 1);
 val _ = checkInt ("exp(0,5)", exp(0,5), 0);
 val _ = checkInt ("exp(~2,3)", exp(~2,3), ~8);
 val _ = checkInt ("exp(~2,4)", exp(~2,4), 16);
-(* not called with a negative y: the pattern 0 is never reached *)
 
 val _ = section "exp1, corrected (slide 43)";
 val _ = checkInt ("exp1 2 0", exp1 2 0, 1);

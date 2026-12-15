@@ -1,4 +1,3 @@
-(* slide 18: double applied to an argument of the wrong type.
-   The slide shows  Error: operator and operand don't agree [tycon mismatch]. *)
+(* slide18_double_real.sml, slide 18: double applied to a real *)
 fun double(x) = 2*x;
 double(2.0);

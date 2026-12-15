@@ -1,7 +1,7 @@
 Standard ML of New Jersey [Version 2026.3; 64-bit; October 19, 2026]
 [opening tests/test_02_functions.sml]
 [opening tests/check.sml]
-tests/check.sml:11.20 Warning: calling polyEqual
+tests/check.sml:5.20 Warning: calling polyEqual
 val check = <fn> : (''a -> string) -> string * ''a * ''a -> unit
 val showString = <fn> : string -> string
 val showList = <fn> : ('a -> string) -> 'a list -> string

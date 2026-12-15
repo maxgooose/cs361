@@ -1,3 +1,2 @@
-(* slide 28: the arguments of :: must be of the right type.
-   The slide shows  Error: operator and operand don't agree. *)
+(* slide28_cons.sml, slide 28: wrong argument type for :: *)
 [1]::[2,3];

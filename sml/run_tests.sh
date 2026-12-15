@@ -1,8 +1,6 @@
 #!/bin/sh
-# Runs every SML file with SML/NJ and saves what the REPL prints in
-# test_output/.
+# Runs every SML file with SML/NJ and saves the output in test_output/.
 # Usage:  ./run_tests.sh
-# Another sml can be given with:  SML=/path/to/sml ./run_tests.sh
 
 cd "$(dirname "$0")" || exit 1
 SML=${SML:-sml}

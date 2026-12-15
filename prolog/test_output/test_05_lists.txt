@@ -1,88 +1,87 @@
 
 --- list notation (slide 38) ---
-PASS | findall(N, length([], N), Answers) | got [0] | expected [0]
-PASS | []=[_] | got false | expected false
-PASS | findall(X-Y, [X, Y]=[a, b], Answers) | got [a-b] | expected [a-b]
-PASS | [_, _]=[a] | got false | expected false
-PASS | [_, _]=[a, b, c] | got false | expected false
-PASS | findall(Y, [_, _, Y]=[a, b, c], Answers) | got [c] | expected [c]
-PASS | [_, _, _]=[a, b] | got false | expected false
-PASS | findall(X-Y, [X|Y]=[a, b, c], Answers) | got [a-[b, c]] | expected [a-[b, c]]
-PASS | findall(X-Y, [X|Y]=[a], Answers) | got [a-[]] | expected [a-[]]
-PASS | [_|_]=[] | got false | expected false
+PASS | all A for length([],A) | got [0] | expected [0]
+PASS | []=[A] | got false | expected false
+PASS | all A-B for [A,B]=[a,b] | got [a-b] | expected [a-b]
+PASS | [A,B]=[a] | got false | expected false
+PASS | [A,B]=[a,b,c] | got false | expected false
+PASS | all A for [B,C,A]=[a,b,c] | got [c] | expected [c]
+PASS | [A,B,C]=[a,b] | got false | expected false
+PASS | all A-B for [A|B]=[a,b,c] | got [a-[b,c]] | expected [a-[b,c]]
+PASS | all A-B for [A|B]=[a] | got [a-[]] | expected [a-[]]
+PASS | [A|B]=[] | got false | expected false
 
 --- built-in append/3 (slide 38) ---
-PASS | findall(L, append([a, b], [c], L), Answers) | got [[a, b, c]] | expected [[a, b, c]]
-PASS | findall(L, append([], [], L), Answers) | got [[]] | expected [[]]
-PASS | append([a], [b], [a, b]) | got true | expected true
-PASS | append([a], [b], [b, a]) | got false | expected false
-PASS | findall(X-Y, append(X, Y, [a, b]), Answers) | got [[]-[a, b], [a]-[b], [a, b]-[]] | expected [[]-[a, b], [a]-[b], [a, b]-[]]
+PASS | all A for append([a,b],[c],A) | got [[a,b,c]] | expected [[a,b,c]]
+PASS | all A for append([],[],A) | got [[]] | expected [[]]
+PASS | append([a],[b],[a,b]) | got true | expected true
+PASS | append([a],[b],[b,a]) | got false | expected false
+PASS | all A-B for append(A,B,[a,b]) | got [[]-[a,b],[a]-[b],[a,b]-[]] | expected [[]-[a,b],[a]-[b],[a,b]-[]]
 
 --- built-in length/2 (slide 38) ---
-PASS | findall(N, length([a, b, c], N), Answers) | got [3] | expected [3]
-PASS | findall(N, length([a], N), Answers) | got [1] | expected [1]
-PASS | length([a, b], 2) | got true | expected true
-PASS | length([a, b], 3) | got false | expected false
-PASS | length(L, 2), L=[_, _] | got true | expected true
+PASS | all A for length([a,b,c],A) | got [3] | expected [3]
+PASS | all A for length([a],A) | got [1] | expected [1]
+PASS | length([a,b],2) | got true | expected true
+PASS | length([a,b],3) | got false | expected false
+PASS | length(A,2),A=[B,C] | got true | expected true
 
 --- built-in reverse/2 (slide 38) ---
-PASS | findall(L, reverse([1, 2, 3], L), Answers) | got [[3, 2, 1]] | expected [[3, 2, 1]]
-PASS | findall(L, reverse([], L), Answers) | got [[]] | expected [[]]
-PASS | findall(L, reverse([a], L), Answers) | got [[a]] | expected [[a]]
-PASS | reverse([a, b], [b, a]) | got true | expected true
-PASS | reverse([a, b], [a, b]) | got false | expected false
+PASS | all A for reverse([1,2,3],A) | got [[3,2,1]] | expected [[3,2,1]]
+PASS | all A for reverse([],A) | got [[]] | expected [[]]
+PASS | all A for reverse([a],A) | got [[a]] | expected [[a]]
+PASS | reverse([a,b],[b,a]) | got true | expected true
+PASS | reverse([a,b],[a,b]) | got false | expected false
 
 --- built-in member/2 (slide 38) ---
-PASS | member(b, [a, b, c]) | got true | expected true
-PASS | member(d, [a, b, c]) | got false | expected false
-PASS | member(a, []) | got false | expected false
-PASS | findall(X, member(X, [a, b, c]), Answers) | got [a, b, c] | expected [a, b, c]
+PASS | member(b,[a,b,c]) | got true | expected true
+PASS | member(d,[a,b,c]) | got false | expected false
+PASS | member(a,[]) | got false | expected false
+PASS | all A for member(A,[a,b,c]) | got [a,b,c] | expected [a,b,c]
 
 --- built-in sort/2 (slide 38) ---
-PASS | findall(S, sort([3, 1, 2], S), Answers) | got [[1, 2, 3]] | expected [[1, 2, 3]]
-PASS | findall(S, sort([3, 1, 2, 3, 1], S), Answers) | got [[1, 2, 3]] | expected [[1, 2, 3]]
-PASS | findall(S, sort([], S), Answers) | got [[]] | expected [[]]
-PASS | findall(S, sort([b, a, c], S), Answers) | got [[a, b, c]] | expected [[a, b, c]]
-PASS | sort([2, 1], [2, 1]) | got false | expected false
+PASS | all A for sort([3,1,2],A) | got [[1,2,3]] | expected [[1,2,3]]
+PASS | all A for sort([3,1,2,3,1],A) | got [[1,2,3]] | expected [[1,2,3]]
+PASS | all A for sort([],A) | got [[]] | expected [[]]
+PASS | all A for sort([b,a,c],A) | got [[a,b,c]] | expected [[a,b,c]]
+PASS | sort([2,1],[2,1]) | got false | expected false
 
 --- my_member/2, the member of slide 39 ---
-PASS | my_member(a, [a, b, c]) | got true | expected true
-PASS | my_member(b, [a, b, c]) | got true | expected true
-PASS | my_member(c, [a, b, c]) | got true | expected true
-PASS | my_member(d, [a, b, c]) | got false | expected false
-PASS | my_member(a, []) | got false | expected false
-PASS | my_member(a, [a]) | got true | expected true
-PASS | my_member(b, [a]) | got false | expected false
-PASS | findall(X, my_member(X, [a, b, c]), Answers) | got [a, b, c] | expected [a, b, c]
-PASS | findall(X, my_member(X, []), Answers) | got [] | expected []
-PASS | findall(X, my_member(X, [a]), Answers) | got [a] | expected [a]
-PASS | findall(X, my_member(X, [a, b, a]), Answers) | got [a, b, a] | expected [a, b, a]
-PASS | findall(found, my_member(a, [a, b, a]), Answers) | got [found, found] | expected [found, found]
-PASS | my_member([b], [a, [b]]) | got true | expected true
-PASS | my_member(b, [a, [b]]) | got false | expected false
-PASS | findall(X, my_member(f(X), [f(1), g(2), f(3)]), Answers) | got [1, 3] | expected [1, 3]
-PASS | findall(X, member(X, [c, a, b, a]), L), findall(X, my_member(X, [c, a, b, a]), L) | got true | expected true
+PASS | my_member(a,[a,b,c]) | got true | expected true
+PASS | my_member(b,[a,b,c]) | got true | expected true
+PASS | my_member(c,[a,b,c]) | got true | expected true
+PASS | my_member(d,[a,b,c]) | got false | expected false
+PASS | my_member(a,[]) | got false | expected false
+PASS | my_member(a,[a]) | got true | expected true
+PASS | my_member(b,[a]) | got false | expected false
+PASS | all A for my_member(A,[a,b,c]) | got [a,b,c] | expected [a,b,c]
+PASS | all A for my_member(A,[]) | got [] | expected []
+PASS | all A for my_member(A,[a]) | got [a] | expected [a]
+PASS | all A for my_member(A,[a,b,a]) | got [a,b,a] | expected [a,b,a]
+PASS | all found for my_member(a,[a,b,a]) | got [found,found] | expected [found,found]
+PASS | my_member([b],[a,[b]]) | got true | expected true
+PASS | my_member(b,[a,[b]]) | got false | expected false
+PASS | all A for my_member(f(A),[f(1),g(2),f(3)]) | got [1,3] | expected [1,3]
+PASS | findall(A,member(A,[c,a,b,a]),B),findall(A,my_member(A,[c,a,b,a]),B) | got true | expected true
 
 --- append1/3, the append of slide 40 ---
-PASS | findall(L, append1([english, russian], [spanish], L), Answers) | got [[english, russian, spanish]] | expected [[english, russian, spanish]]
-PASS | findall(L, append([english, russian], [spanish], L), Answers) | got [[english, russian, spanish]] | expected [[english, russian, spanish]]
-PASS | findall(Z, append1([russian], [spanish], Z), Answers) | got [[russian, spanish]] | expected [[russian, spanish]]
-PASS | findall(Z, append1([russian], [spanish], [Z]), Answers) | got [] | expected []
-note: the slide writes [Z] in this call. With [Z] there is no answer, because the result has 2 elements. It works with Z (line above)
-PASS | findall(Z1, append1([], [spanish], [Z1]), Answers) | got [spanish] | expected [spanish]
-PASS | append1([], [spanish], [spanish]) | got true | expected true
-PASS | findall(L, append1([], [], L), Answers) | got [[]] | expected [[]]
-PASS | findall(L, append1([], [a], L), Answers) | got [[a]] | expected [[a]]
-PASS | findall(L, append1([a], [], L), Answers) | got [[a]] | expected [[a]]
-PASS | findall(L, append1([a], [b], L), Answers) | got [[a, b]] | expected [[a, b]]
-PASS | findall(L, append1([1, 2, 3], [4, 5], L), Answers) | got [[1, 2, 3, 4, 5]] | expected [[1, 2, 3, 4, 5]]
-PASS | append1([1, 2], [3], [1, 2, 3]) | got true | expected true
-PASS | append1([1, 2], [3], [1, 2]) | got false | expected false
-PASS | append1([1, 2], [3], [3, 1, 2]) | got false | expected false
-PASS | append1([a], [], []) | got false | expected false
-PASS | findall(X, append1(X, [c], [a, b, c]), Answers) | got [[a, b]] | expected [[a, b]]
-PASS | findall(Y, append1([a], Y, [a, b, c]), Answers) | got [[b, c]] | expected [[b, c]]
-PASS | findall(X, append1(X, [c], [a, b]), Answers) | got [] | expected []
-PASS | findall(X-Y, append1(X, Y, [a, b]), Answers) | got [[]-[a, b], [a]-[b], [a, b]-[]] | expected [[]-[a, b], [a]-[b], [a, b]-[]]
-PASS | findall(X-Y, append1(X, Y, []), Answers) | got [[]-[]] | expected [[]-[]]
-PASS | findall(X-Y, append(X, Y, [1, 2, 3]), L), findall(X-Y, append1(X, Y, [1, 2, 3]), L) | got true | expected true
+PASS | all A for append1([english,russian],[spanish],A) | got [[english,russian,spanish]] | expected [[english,russian,spanish]]
+PASS | all A for append([english,russian],[spanish],A) | got [[english,russian,spanish]] | expected [[english,russian,spanish]]
+PASS | all A for append1([russian],[spanish],A) | got [[russian,spanish]] | expected [[russian,spanish]]
+PASS | all A for append1([russian],[spanish],[A]) | got [] | expected []
+PASS | all A for append1([],[spanish],[A]) | got [spanish] | expected [spanish]
+PASS | append1([],[spanish],[spanish]) | got true | expected true
+PASS | all A for append1([],[],A) | got [[]] | expected [[]]
+PASS | all A for append1([],[a],A) | got [[a]] | expected [[a]]
+PASS | all A for append1([a],[],A) | got [[a]] | expected [[a]]
+PASS | all A for append1([a],[b],A) | got [[a,b]] | expected [[a,b]]
+PASS | all A for append1([1,2,3],[4,5],A) | got [[1,2,3,4,5]] | expected [[1,2,3,4,5]]
+PASS | append1([1,2],[3],[1,2,3]) | got true | expected true
+PASS | append1([1,2],[3],[1,2]) | got false | expected false
+PASS | append1([1,2],[3],[3,1,2]) | got false | expected false
+PASS | append1([a],[],[]) | got false | expected false
+PASS | all A for append1(A,[c],[a,b,c]) | got [[a,b]] | expected [[a,b]]
+PASS | all A for append1([a],A,[a,b,c]) | got [[b,c]] | expected [[b,c]]
+PASS | all A for append1(A,[c],[a,b]) | got [] | expected []
+PASS | all A-B for append1(A,B,[a,b]) | got [[]-[a,b],[a]-[b],[a,b]-[]] | expected [[]-[a,b],[a]-[b],[a,b]-[]]
+PASS | all A-B for append1(A,B,[]) | got [[]-[]] | expected [[]-[]]
+PASS | findall(A-B,append(A,B,[1,2,3]),C),findall(A-B,append1(A,B,[1,2,3]),C) | got true | expected true

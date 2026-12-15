@@ -4,23 +4,23 @@ PASS | mortal(socrates) | got true | expected true
 PASS | man(socrates) | got true | expected true
 PASS | man(plato) | got false | expected false
 PASS | mortal(plato) | got false | expected false
-PASS | findall(X, man(X), Answers) | got [socrates] | expected [socrates]
-PASS | findall(X, mortal(X), Answers) | got [socrates] | expected [socrates]
-PASS | findall(X, man(X)=man(socrates), Answers) | got [socrates] | expected [socrates]
-PASS | findall(T, (man(X)=man(socrates), T=mortal(X)), Answers) | got [mortal(socrates)] | expected [mortal(socrates)]
+PASS | all A for man(A) | got [socrates] | expected [socrates]
+PASS | all A for mortal(A) | got [socrates] | expected [socrates]
+PASS | all A for man(A)=man(socrates) | got [socrates] | expected [socrates]
+PASS | all A for man(B)=man(socrates),A=mortal(B) | got [mortal(socrates)] | expected [mortal(socrates)]
 
 --- p/2 and g/2 of the resolution example (slide 12) ---
-PASS | p(john, jim) | got true | expected true
-PASS | p(jim, john) | got false | expected false
-PASS | p(john, john) | got false | expected false
-PASS | findall(Y, p(john, Y), Answers) | got [jim] | expected [jim]
-PASS | findall(X, p(X, jim), Answers) | got [john] | expected [john]
-PASS | findall(X-Y, p(X, Y), Answers) | got [john-jim] | expected [john-jim]
-PASS | findall(Z, p(jim, Z), Answers) | got [] | expected []
-PASS | findall(Z, p(bob, Z), Answers) | got [] | expected []
-PASS | findall(Z, g(john, Z), Answers) | got [] | expected []
-PASS | g(john, jim) | got false | expected false
-PASS | findall(X-Z, g(X, Z), Answers) | got [] | expected []
+PASS | p(john,jim) | got true | expected true
+PASS | p(jim,john) | got false | expected false
+PASS | p(john,john) | got false | expected false
+PASS | all A for p(john,A) | got [jim] | expected [jim]
+PASS | all A for p(A,jim) | got [john] | expected [john]
+PASS | all A-B for p(A,B) | got [john-jim] | expected [john-jim]
+PASS | all A for p(jim,A) | got [] | expected []
+PASS | all A for p(bob,A) | got [] | expected []
+PASS | all A for g(john,A) | got [] | expected []
+PASS | g(john,jim) | got false | expected false
+PASS | all A-B for g(A,B) | got [] | expected []
 
 --- propositional program e, f, b, c, a (slides 20, 26) ---
 PASS | e | got true | expected true
@@ -28,22 +28,22 @@ PASS | f | got true | expected true
 PASS | b | got true | expected true
 PASS | a | got true | expected true
 PASS | c | got true | expected true
-PASS | a, b | got true | expected true
-PASS | e, f, b | got true | expected true
-PASS | c, a, b, e, f | got true | expected true
+PASS | a,b | got true | expected true
+PASS | e,f,b | got true | expected true
+PASS | c,a,b,e,f | got true | expected true
 PASS | \+c | got false | expected false
 PASS | \+a | got false | expected false
-PASS | e, \+f | got false | expected false
+PASS | e,\+f | got false | expected false
 PASS | d | got error | expected error
-PASS | c, d | got error | expected error
+PASS | c,d | got error | expected error
 
 --- unification with = (slide 23) ---
-PASS | findall(X-Y, brotherof(john, X)=brotherof(Y, bill), Answers) | got [bill-john] | expected [bill-john]
+PASS | all A-B for brotherof(john,A)=brotherof(B,bill) | got [bill-john] | expected [bill-john]
 PASS | b=b | got true | expected true
 PASS | b=c | got false | expected false
-PASS | brotherof(john, X)=brotherof(bill, X) | got false | expected false
-PASS | brotherof(john, bill)=sisterof(john, bill) | got false | expected false
-PASS | brotherof(john)=brotherof(john, bill) | got false | expected false
-PASS | findall(X, brotherof(X, X)=brotherof(john, john), Answers) | got [john] | expected [john]
-PASS | brotherof(X, X)=brotherof(john, bill) | got false | expected false
-PASS | findall(X-Y, brotherof(X, bill)=brotherof(john, Y), Answers) | got [john-bill] | expected [john-bill]
+PASS | brotherof(john,A)=brotherof(bill,A) | got false | expected false
+PASS | brotherof(john,bill)=sisterof(john,bill) | got false | expected false
+PASS | brotherof(john)=brotherof(john,bill) | got false | expected false
+PASS | all A for brotherof(A,A)=brotherof(john,john) | got [john] | expected [john]
+PASS | brotherof(A,A)=brotherof(john,bill) | got false | expected false
+PASS | all A-B for brotherof(A,bill)=brotherof(john,B) | got [john-bill] | expected [john-bill]
