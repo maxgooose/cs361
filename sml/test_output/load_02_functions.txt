@@ -1,0 +1,15 @@
+Standard ML of New Jersey [Version 2026.3; 64-bit; October 19, 2026]
+[opening 02_functions.sml]
+val double = <fn> : int -> int
+val it = 444 : int
+val max = <fn> : int * int * int -> int
+val it = 3 : int
+val factorial = <fn> : int -> int
+val it = 120 : int
+val it = 3628800 : int
+val gcd = <fn> : int * int -> int
+val it = 6 : int
+val it = 1 : int
+val it = 1 : int
+val it = 5 : int
+- 

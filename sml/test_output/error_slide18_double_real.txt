@@ -1,0 +1,10 @@
+Standard ML of New Jersey [Version 2026.3; 64-bit; October 19, 2026]
+[opening errors/slide18_double_real.sml]
+val double = <fn> : int -> int
+errors/slide18_double_real.sml:4.1-4.12 Error: operator and operand do not agree [tycon mismatch]
+  operator domain: int
+  operand:         real
+  in expression:
+    double 2.0
+errors/slide18_double_real.sml:4.1-4.12 Warning: type vars not generalized because of
+   value restriction are instantiated to dummy types (X1,X2,...)

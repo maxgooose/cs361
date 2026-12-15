@@ -1,0 +1,60 @@
+Standard ML of New Jersey [Version 2026.3; 64-bit; October 19, 2026]
+[opening tests/test_04_patterns.sml]
+[opening tests/check.sml]
+tests/check.sml:11.20 Warning: calling polyEqual
+val check = <fn> : (''a -> string) -> string * ''a * ''a -> unit
+val showString = <fn> : string -> string
+val showList = <fn> : ('a -> string) -> 'a list -> string
+val checkInt = <fn> : string * int * int -> unit
+val checkBool = <fn> : string * bool * bool -> unit
+val checkString = <fn> : string * string * string -> unit
+val checkIntList = <fn> : string * int list * int list -> unit
+val checkBoolList = <fn> : string * bool list * bool list -> unit
+val checkStringList = <fn> : string * string list * string list -> unit
+val checkIntListList = <fn> : string * int list list * int list list -> unit
+val showReal = <fn> : real -> string
+val checkReal = <fn> : string * real * real -> unit
+val section = <fn> : string -> unit
+val it = () : unit
+[opening 04_patterns.sml]
+val reverse = <fn> : 'a list -> 'a list
+val fact = <fn> : int -> int
+val reverse1 = <fn> : 'a list -> 'a list
+val it = () : unit
+
+--- reverse, pattern version (slide 38) ---
+PASS | reverse [1,2,3] | got [3,2,1] | expected [3,2,1]
+PASS | reverse nil | got [] | expected []
+PASS | reverse [1] | got [1] | expected [1]
+PASS | reverse [1,2] | got [2,1] | expected [2,1]
+PASS | reverse [1,2,1] | got [1,2,1] | expected [1,2,1]
+PASS | reverse [~1,0,1] | got [1,0,~1] | expected [1,0,~1]
+PASS | reverse ["a","b","c"] | got ["c","b","a"] | expected ["c","b","a"]
+PASS | reverse [true,false] | got [false,true] | expected [false,true]
+PASS | reverse [[1,2],[3]] | got [[3],[1,2]] | expected [[3],[1,2]]
+PASS | reverse (reverse [1,2,3,4]) | got [1,2,3,4] | expected [1,2,3,4]
+PASS | map Real.toString (reverse [1.5,2.5,3.5]) | got ["3.5","2.5","1.5"] | expected ["3.5","2.5","1.5"]
+PASS | map Real.toString (reverse [1.5]) | got ["1.5"] | expected ["1.5"]
+
+--- fact (slide 39) ---
+PASS | fact(0) | got 1 | expected 1
+PASS | fact(1) | got 1 | expected 1
+PASS | fact(2) | got 2 | expected 2
+PASS | fact(5) | got 120 | expected 120
+PASS | fact(10) | got 3628800 | expected 3628800
+PASS | fact(12) | got 479001600 | expected 479001600
+PASS | fact(6) | got 720 | expected 720
+
+--- reverse1, corrected (slide 40) ---
+PASS | reverse1 [1,2,3] | got [3,2,1] | expected [3,2,1]
+PASS | reverse1 nil | got [] | expected []
+PASS | reverse1 [1] | got [1] | expected [1]
+PASS | reverse1 [1,2] | got [2,1] | expected [2,1]
+PASS | reverse1 [~1,0,1] | got [1,0,~1] | expected [1,0,~1]
+PASS | reverse1 ["a","b","c"] | got ["c","b","a"] | expected ["c","b","a"]
+PASS | reverse1 [[1,2],[3]] | got [[3],[1,2]] | expected [[3],[1,2]]
+PASS | reverse1 (reverse1 [1,2,3,4]) | got [1,2,3,4] | expected [1,2,3,4]
+PASS | reverse1 [1,2,3,4] against reverse | got [4,3,2,1] | expected [4,3,2,1]
+PASS | map Real.toString (reverse1 [1.5,2.5,3.5]) | got ["3.5","2.5","1.5"] | expected ["3.5","2.5","1.5"]
+PASS | map Real.toString (reverse1 [~0.5,2.25]) | got ["2.25","~0.5"] | expected ["2.25","~0.5"]
+- 

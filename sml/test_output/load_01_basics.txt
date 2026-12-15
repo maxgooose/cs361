@@ -1,0 +1,22 @@
+Standard ML of New Jersey [Version 2026.3; 64-bit; October 19, 2026]
+[opening 01_basics.sml]
+val f = <fn> : real * real -> real
+val it = 3 : int
+val it = 5 : int
+val it = 1.41421356237 : real
+val it = false : bool
+val it = false : bool
+val it = ~1.2 : real
+val it = 0.15e13 : real
+val it = ~12 : int
+val it = 14 : int
+val it = 8 : int
+val it = true : bool
+val it = false : bool
+val it = "nine" : string
+val it = "" : string
+val three = 3 : int
+val it = 3 : int
+val five = 5 : int
+val it = 8 : int
+- 

@@ -1,0 +1,67 @@
+Standard ML of New Jersey [Version 2026.3; 64-bit; October 19, 2026]
+[opening 07_binary_trees.sml]
+datatype 'a BinaryTree = bt of 'a * 'a BinaryTree * 'a BinaryTree | btempty
+val Tree =
+  bt
+    (2,btempty,
+     bt (3,btempty,bt (7,bt (6,bt (5,btempty,btempty),btempty),bt (8,btempty,btempty))))
+  : int BinaryTree
+val lookup = <fn> : int BinaryTree * int -> bool
+val it = true : bool
+val it = false : bool
+val it = false : bool
+val it = true : bool
+val it = false : bool
+val inorder = <fn> : 'a BinaryTree -> 'a list
+val preorder = <fn> : 'a BinaryTree -> 'a list
+val postorder = <fn> : 'a BinaryTree -> 'a list
+val Expression =
+  bt
+    ("+",
+     bt
+       ("*",bt ("+",bt ("2",btempty,btempty),bt ("5",btempty,btempty)),
+        bt ("*",bt ("3",btempty,btempty),bt ("4",btempty,btempty))),
+     bt ("*",bt ("1",btempty,btempty),bt ("6",btempty,btempty))) : string BinaryTree
+val it = ["2","+","5","*","3","*","4","+","1","*","6"] : string list
+val it = ["+","*","+","2","5","*","3","4","*","1","6"] : string list
+val it = ["2","5","+","3","4","*","*","1","6","*","+"] : string list
+val left_subtree = <fn> : 'a BinaryTree -> 'a BinaryTree
+val right_subtree = <fn> : 'a BinaryTree -> 'a BinaryTree
+exception label_has_nil_argument
+val label = <fn> : 'a BinaryTree -> 'a
+val Tree =
+  bt
+    (2,btempty,
+     bt (3,btempty,bt (7,bt (6,bt (5,btempty,btempty),btempty),bt (8,btempty,btempty))))
+  : int BinaryTree
+val Tree1 = bt (3,btempty,btempty) : int BinaryTree
+val Tree2 = bt (5,bt (1,btempty,btempty),btempty) : int BinaryTree
+val Tree3 = bt (7,bt (4,btempty,btempty),bt (12,btempty,btempty)) : int BinaryTree
+val Tree4 =
+  bt
+    ("*",
+     bt
+       ("/",bt ("-",bt ("7",btempty,btempty),bt ("a",btempty,btempty)),
+        bt ("5",btempty,btempty)),
+     bt
+       ("exp",bt ("+",bt ("a",btempty,btempty),bt ("b",btempty,btempty)),
+        bt ("3",btempty,btempty))) : string BinaryTree
+val Expression =
+  bt
+    ("+",
+     bt
+       ("*",bt ("+",bt ("2",btempty,btempty),bt ("5",btempty,btempty)),
+        bt ("*",bt ("3",btempty,btempty),bt ("4",btempty,btempty))),
+     bt ("*",bt ("1",btempty,btempty),bt ("6",btempty,btempty))) : string BinaryTree
+val it = true : bool
+val it = false : bool
+val it = true : bool
+val it = false : bool
+val it = false : bool
+val it = [2,3,5,6,7,8] : int list
+val it = [2,3,7,6,5,8] : int list
+val it = [5,6,8,7,3,2] : int list
+val it = ["2","+","5","*","3","*","4","+","1","*","6"] : string list
+val it = ["+","*","+","2","5","*","3","4","*","1","6"] : string list
+val it = ["2","5","+","3","4","*","*","1","6","*","+"] : string list
+- 

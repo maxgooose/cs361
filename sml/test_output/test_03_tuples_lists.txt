@@ -1,0 +1,165 @@
+Standard ML of New Jersey [Version 2026.3; 64-bit; October 19, 2026]
+[opening tests/test_03_tuples_lists.sml]
+[opening tests/check.sml]
+tests/check.sml:11.20 Warning: calling polyEqual
+val check = <fn> : (''a -> string) -> string * ''a * ''a -> unit
+val showString = <fn> : string -> string
+val showList = <fn> : ('a -> string) -> 'a list -> string
+val checkInt = <fn> : string * int * int -> unit
+val checkBool = <fn> : string * bool * bool -> unit
+val checkString = <fn> : string * string * string -> unit
+val checkIntList = <fn> : string * int list * int list -> unit
+val checkBoolList = <fn> : string * bool list * bool list -> unit
+val checkStringList = <fn> : string * string list * string list -> unit
+val checkIntListList = <fn> : string * int list list * int list list -> unit
+val showReal = <fn> : real -> string
+val checkReal = <fn> : string * real * real -> unit
+val section = <fn> : string -> unit
+val it = () : unit
+[opening 03_tuples_lists.sml]
+val t1 = (1,2,3) : int * int * int
+val t2 = (4,(5.0,6)) : int * (real * int)
+val t3 = (7,8.0,"nine") : int * real * string
+val it = 1 : int
+val it = 4 : int
+val it = (5.0,6) : real * int
+val it = 6 : int
+val it = "nine" : string
+val it = [1,2,3] : int list
+val it = [true,false,true] : bool list
+val it = [[1,2,3],[4,5],[6]] : int list list
+val it = [] : 'a list
+val it = [] : 'a list
+val it = 1 : int
+val it = [1,2] : int list
+val it = [2,3] : int list
+val it = [[3]] : int list list
+val it = <fn> : 'a list -> 'a
+val it = <fn> : 'a list -> 'a list
+val it = [5] : int list
+val it = [1,2,3] : int list
+val it = [[1,2],[3],[4,5,6,7]] : int list list
+val it = true : bool
+val it = false : bool
+val it = true : bool
+val it = true : bool
+03_tuples_lists.sml:69.23 Warning: calling polyEqual
+val concat = <fn> : ''a list * ''a list -> ''a list
+val it = [1,2,3] : int list
+val it = [1,2] : int list
+val it = [1,2] : int list
+val it = [1,2,3,4,5] : int list
+val it = [1,2] : int list
+val it = [1,2] : int list
+03_tuples_lists.sml:84.1-84.14 Warning: type vars not generalized because of
+   value restriction are instantiated to dummy types (X1,X2,...)
+val it = [] : ?.X1 list
+03_tuples_lists.sml:88.10 Warning: calling polyEqual
+val length = <fn> : ''a list -> int
+val it = 3 : int
+val it = 4 : int
+val it = 0 : int
+val doubleall = <fn> : int list -> int list
+val it = [2,6,10,14] : int list
+03_tuples_lists.sml:105.10 Warning: calling polyEqual
+val reverse = <fn> : ''a list -> ''a list
+val it = [3,2,1] : int list
+03_tuples_lists.sml:108.1-108.12 Warning: type vars not generalized because of
+   value restriction are instantiated to dummy types (X1,X2,...)
+val it = [] : ?.X1 list
+val it = false : bool
+val it = false : bool
+val it = true : bool
+val it = () : unit
+
+--- tuples (slides 22 and 23) ---
+PASS | #1(t1) | got 1 | expected 1
+PASS | #2(t1) | got 2 | expected 2
+PASS | #3(t1) | got 3 | expected 3
+PASS | t1 = (1,2,3) | got true | expected true
+PASS | #1(t2) | got 4 | expected 4
+PASS | #1(#2(t2)) | got 5.000000 | expected 5.000000
+PASS | #2(#2(t2)) | got 6 | expected 6
+PASS | #1(t3) | got 7 | expected 7
+PASS | #2(t3) | got 8.000000 | expected 8.000000
+PASS | #3(t3) | got "nine" | expected "nine"
+
+--- hd (slide 26) ---
+PASS | hd[1,2,3] | got 1 | expected 1
+PASS | hd[[1,2],[3]] | got [1,2] | expected [1,2]
+PASS | hd[7] | got 7 | expected 7
+PASS | hd[] | got "raised Empty" | expected "raised Empty"
+
+--- tl (slide 26) ---
+PASS | tl[1,2,3] | got [2,3] | expected [2,3]
+PASS | tl[[1,2],[3]] | got [[3]] | expected [[3]]
+PASS | tl[7] | got [] | expected []
+PASS | tl[] | got "raised Empty" | expected "raised Empty"
+
+--- :: (slide 28) ---
+PASS | 5::[] | got [5] | expected [5]
+PASS | 1::[2,3] | got [1,2,3] | expected [1,2,3]
+PASS | [1,2]::[[3],[4,5,6,7]] | got [[1,2],[3],[4,5,6,7]] | expected [[1,2],[3],[4,5,6,7]]
+PASS | 1::2::3::nil | got [1,2,3] | expected [1,2,3]
+PASS | hd[1,2,3]::tl[1,2,3] | got [1,2,3] | expected [1,2,3]
+
+--- equality of lists and tuples (slides 28, 30 and 36) ---
+PASS | [1,2,3]=[1,2,3] | got true | expected true
+PASS | [1,2]=[2,1] | got false | expected false
+PASS | tl[1] = [] | got true | expected true
+PASS | [1,2,3]=1::[2,3] | got true | expected true
+PASS | ([]:int list) = nil | got true | expected true
+PASS | (1,2) = (2,3) | got false | expected false
+PASS | (1,2) = (1,2) | got true | expected true
+PASS | [1, 2] = [1, 2, 3] | got false | expected false
+PASS | [1, 2] <> [1, 2, 3] | got true | expected true
+PASS | [1, 2] <> [1, 2] | got false | expected false
+PASS | Real.==(1.2, 1.2) | got true | expected true
+
+--- concat (slides 29, 31 and 32) ---
+PASS | concat([1,2],[3]) | got [1,2,3] | expected [1,2,3]
+PASS | concat([],[1,2]) | got [1,2] | expected [1,2]
+PASS | concat([1,2],[]) | got [1,2] | expected [1,2]
+PASS | concat([1,2],[3,4,5]) | got [1,2,3,4,5] | expected [1,2,3,4,5]
+PASS | concat([],[]) | got [] | expected []
+PASS | concat([1],[2]) | got [1,2] | expected [1,2]
+PASS | concat([1],[]) | got [1] | expected [1]
+PASS | concat([~1],[~2,0]) | got [~1,~2,0] | expected [~1,~2,0]
+PASS | concat(["a","b"],["c"]) | got ["a","b","c"] | expected ["a","b","c"]
+PASS | concat([[1],[2]],[[3,4]]) | got [[1],[2],[3,4]] | expected [[1],[2],[3,4]]
+PASS | concat([1,2,3],[4,5,6]) against @ | got [1,2,3,4,5,6] | expected [1,2,3,4,5,6]
+PASS | concat(concat([1],[2]),[3]) | got [1,2,3] | expected [1,2,3]
+PASS | concat([1],concat([2],[3])) | got [1,2,3] | expected [1,2,3]
+
+--- length (slide 33) ---
+PASS | length[1,2,3] | got 3 | expected 3
+PASS | length[[5],[4],[3],[2,1]] | got 4 | expected 4
+PASS | length[] | got 0 | expected 0
+PASS | length[7] | got 1 | expected 1
+PASS | length["a","b"] | got 2 | expected 2
+PASS | length[true] | got 1 | expected 1
+PASS | length[[],[]] | got 2 | expected 2
+PASS | length(concat([1,2],[3,4,5])) | got 5 | expected 5
+PASS | length(tl[1,2,3]) | got 2 | expected 2
+
+--- doubleall (slide 34) ---
+PASS | doubleall[1,3,5,7] | got [2,6,10,14] | expected [2,6,10,14]
+PASS | doubleall[] | got [] | expected []
+PASS | doubleall[0] | got [0] | expected [0]
+PASS | doubleall[1] | got [2] | expected [2]
+PASS | doubleall[~3,4] | got [~6,8] | expected [~6,8]
+PASS | doubleall(doubleall[1,2]) | got [4,8] | expected [4,8]
+PASS | length(doubleall[1,3,5,7]) | got 4 | expected 4
+
+--- reverse, if/then/else version (slide 35) ---
+PASS | reverse [1,2,3] | got [3,2,1] | expected [3,2,1]
+PASS | reverse nil | got [] | expected []
+PASS | reverse [1] | got [1] | expected [1]
+PASS | reverse [1,2] | got [2,1] | expected [2,1]
+PASS | reverse [1,2,1] | got [1,2,1] | expected [1,2,1]
+PASS | reverse [~1,0,1] | got [1,0,~1] | expected [1,0,~1]
+PASS | reverse ["a","b","c"] | got ["c","b","a"] | expected ["c","b","a"]
+PASS | reverse [true,false] | got [false,true] | expected [false,true]
+PASS | reverse [[1,2],[3]] | got [[3],[1,2]] | expected [[3],[1,2]]
+PASS | reverse (reverse [1,2,3,4]) | got [1,2,3,4] | expected [1,2,3,4]
+- 

@@ -1,0 +1,7 @@
+Standard ML of New Jersey [Version 2026.3; 64-bit; October 19, 2026]
+[opening errors/slide24_mixed_list.sml]
+errors/slide24_mixed_list.sml:3.1-3.8 Error: operator and operand do not agree [overload - bad instantiation]
+  operator domain: 'Z[INT] * 'Z[INT] list
+  operand:         'Z[INT] * 'Y[INT] list list
+  in expression:
+    1 :: (2 :: nil) :: nil

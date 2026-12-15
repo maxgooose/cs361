@@ -1,0 +1,9 @@
+Standard ML of New Jersey [Version 2026.3; 64-bit; October 19, 2026]
+[opening errors/slide36_real_equality.sml]
+errors/slide36_real_equality.sml:4.1-4.10 Error: operator and operand do not agree [equality type required]
+  operator domain: ''Z * ''Z
+  operand:         real * real
+  in expression:
+    1.2 = 1.2
+errors/slide36_real_equality.sml:4.1-4.10 Warning: type vars not generalized because of
+   value restriction are instantiated to dummy types (X1,X2,...)

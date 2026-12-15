@@ -1,0 +1,15 @@
+Standard ML of New Jersey [Version 2026.3; 64-bit; October 19, 2026]
+[opening 05_higher_order.sml]
+05_higher_order.sml:9.10 Warning: calling polyEqual
+val apply = <fn> : (''a -> 'b) * ''a list -> 'b list
+val square = <fn> : int -> int
+val it = [4,9,16] : int list
+val double = <fn> : int -> int
+val it = [2,6,10,14] : int list
+05_higher_order.sml:25.6 Warning: calling polyEqual
+val apply = <fn> : (''a -> 'b) * ''a list -> 'b list
+val exp = <fn> : int * int -> int
+val exp1 = <fn> : int -> int -> int
+val it = <fn> : int -> int
+val it = <fn> : int -> int
+- 

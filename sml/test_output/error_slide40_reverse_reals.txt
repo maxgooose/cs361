@@ -1,0 +1,11 @@
+Standard ML of New Jersey [Version 2026.3; 64-bit; October 19, 2026]
+[opening errors/slide40_reverse_reals.sml]
+errors/slide40_reverse_reals.sml:5.6 Warning: calling polyEqual
+val reverse = <fn> : ''a list -> ''a list
+errors/slide40_reverse_reals.sml:8.1-8.24 Error: operator and operand do not agree [equality type required]
+  operator domain: ''Z list
+  operand:         real list
+  in expression:
+    reverse (1.0 :: 2.0 :: 3.0 :: nil)
+errors/slide40_reverse_reals.sml:8.1-8.24 Warning: type vars not generalized because of
+   value restriction are instantiated to dummy types (X1,X2,...)

@@ -1,0 +1,72 @@
+Standard ML of New Jersey [Version 2026.3; 64-bit; October 19, 2026]
+[opening tests/test_06_datatypes.sml]
+[opening tests/check.sml]
+tests/check.sml:11.20 Warning: calling polyEqual
+val check = <fn> : (''a -> string) -> string * ''a * ''a -> unit
+val showString = <fn> : string -> string
+val showList = <fn> : ('a -> string) -> 'a list -> string
+val checkInt = <fn> : string * int * int -> unit
+val checkBool = <fn> : string * bool * bool -> unit
+val checkString = <fn> : string * string * string -> unit
+val checkIntList = <fn> : string * int list * int list -> unit
+val checkBoolList = <fn> : string * bool list * bool list -> unit
+val checkStringList = <fn> : string * string list * string list -> unit
+val checkIntListList = <fn> : string * int list list * int list list -> unit
+val showReal = <fn> : real -> string
+val checkReal = <fn> : string * real * real -> unit
+val section = <fn> : string -> unit
+val it = () : unit
+[opening 06_datatypes.sml]
+datatype Nat = Suc of Nat | Zero
+val plus = <fn> : Nat -> Nat -> Nat
+val it = Suc (Suc Zero) : Nat
+val times = <fn> : Nat -> Nat -> Nat
+val it = Suc Zero : Nat
+val natint = <fn> : Nat -> int
+val it = 3 : int
+val intnat = <fn> : int -> Nat
+val it = Suc (Suc (Suc Zero)) : Nat
+val it = () : unit
+val showNat = <fn> : Nat -> string
+val checkNat = <fn> : string * Nat * Nat -> unit
+val one = Suc Zero : Nat
+val two = Suc (Suc Zero) : Nat
+val three = Suc (Suc (Suc Zero)) : Nat
+val five = Suc (Suc (Suc (Suc (Suc Zero)))) : Nat
+val six = Suc (Suc (Suc (Suc (Suc (Suc Zero))))) : Nat
+
+--- plus (slide 46) ---
+PASS | plus (Suc(Zero)) (Suc(Zero)) | got Suc(Suc(Zero)) | expected Suc(Suc(Zero))
+PASS | plus Zero Zero | got Zero | expected Zero
+PASS | plus Zero one | got Suc(Zero) | expected Suc(Zero)
+PASS | plus one Zero | got Suc(Zero) | expected Suc(Zero)
+PASS | plus two three | got Suc(Suc(Suc(Suc(Suc(Zero))))) | expected Suc(Suc(Suc(Suc(Suc(Zero)))))
+PASS | plus three two | got Suc(Suc(Suc(Suc(Suc(Zero))))) | expected Suc(Suc(Suc(Suc(Suc(Zero)))))
+PASS | plus (plus one two) three | got Suc(Suc(Suc(Suc(Suc(Suc(Zero)))))) | expected Suc(Suc(Suc(Suc(Suc(Suc(Zero))))))
+PASS | natint(plus (intnat 4) (intnat 5)) | got 9 | expected 9
+
+--- times (slide 46) ---
+PASS | times (Suc(Zero)) (Suc(Zero)) | got Suc(Zero) | expected Suc(Zero)
+PASS | times Zero Zero | got Zero | expected Zero
+PASS | times Zero three | got Zero | expected Zero
+PASS | times three Zero | got Zero | expected Zero
+PASS | times one three | got Suc(Suc(Suc(Zero))) | expected Suc(Suc(Suc(Zero)))
+PASS | times three one | got Suc(Suc(Suc(Zero))) | expected Suc(Suc(Suc(Zero)))
+PASS | times two three | got Suc(Suc(Suc(Suc(Suc(Suc(Zero)))))) | expected Suc(Suc(Suc(Suc(Suc(Suc(Zero))))))
+PASS | times three two | got Suc(Suc(Suc(Suc(Suc(Suc(Zero)))))) | expected Suc(Suc(Suc(Suc(Suc(Suc(Zero))))))
+PASS | natint(times (intnat 4) (intnat 5)) | got 20 | expected 20
+
+--- natint (slide 47) ---
+PASS | natint(Suc(Suc(Suc(Zero)))) | got 3 | expected 3
+PASS | natint(Zero) | got 0 | expected 0
+PASS | natint(Suc(Zero)) | got 1 | expected 1
+PASS | natint(six) | got 6 | expected 6
+PASS | natint(intnat(10)) | got 10 | expected 10
+
+--- intnat (slide 47) ---
+PASS | intnat(3) | got Suc(Suc(Suc(Zero))) | expected Suc(Suc(Suc(Zero)))
+PASS | intnat(0) | got Zero | expected Zero
+PASS | intnat(1) | got Suc(Zero) | expected Suc(Zero)
+PASS | intnat(6) | got Suc(Suc(Suc(Suc(Suc(Suc(Zero)))))) | expected Suc(Suc(Suc(Suc(Suc(Suc(Zero))))))
+PASS | intnat(natint(two)) | got Suc(Suc(Zero)) | expected Suc(Suc(Zero))
+- 

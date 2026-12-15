@@ -1,0 +1,6 @@
+Standard ML of New Jersey [Version 2026.3; 64-bit; October 19, 2026]
+[opening 04_patterns.sml]
+val reverse = <fn> : 'a list -> 'a list
+val fact = <fn> : int -> int
+val reverse1 = <fn> : 'a list -> 'a list
+- 

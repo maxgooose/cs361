@@ -1,0 +1,166 @@
+Standard ML of New Jersey [Version 2026.3; 64-bit; October 19, 2026]
+[opening tests/test_07_binary_trees.sml]
+[opening tests/check.sml]
+tests/check.sml:11.20 Warning: calling polyEqual
+val check = <fn> : (''a -> string) -> string * ''a * ''a -> unit
+val showString = <fn> : string -> string
+val showList = <fn> : ('a -> string) -> 'a list -> string
+val checkInt = <fn> : string * int * int -> unit
+val checkBool = <fn> : string * bool * bool -> unit
+val checkString = <fn> : string * string * string -> unit
+val checkIntList = <fn> : string * int list * int list -> unit
+val checkBoolList = <fn> : string * bool list * bool list -> unit
+val checkStringList = <fn> : string * string list * string list -> unit
+val checkIntListList = <fn> : string * int list list * int list list -> unit
+val showReal = <fn> : real -> string
+val checkReal = <fn> : string * real * real -> unit
+val section = <fn> : string -> unit
+val it = () : unit
+[opening 07_binary_trees.sml]
+datatype 'a BinaryTree = bt of 'a * 'a BinaryTree * 'a BinaryTree | btempty
+val Tree =
+  bt
+    (2,btempty,
+     bt (3,btempty,bt (7,bt (6,bt (5,btempty,btempty),btempty),bt (8,btempty,btempty))))
+  : int BinaryTree
+val lookup = <fn> : int BinaryTree * int -> bool
+val it = true : bool
+val it = false : bool
+val it = false : bool
+val it = true : bool
+val it = false : bool
+val inorder = <fn> : 'a BinaryTree -> 'a list
+val preorder = <fn> : 'a BinaryTree -> 'a list
+val postorder = <fn> : 'a BinaryTree -> 'a list
+val Expression =
+  bt
+    ("+",
+     bt
+       ("*",bt ("+",bt ("2",btempty,btempty),bt ("5",btempty,btempty)),
+        bt ("*",bt ("3",btempty,btempty),bt ("4",btempty,btempty))),
+     bt ("*",bt ("1",btempty,btempty),bt ("6",btempty,btempty))) : string BinaryTree
+val it = ["2","+","5","*","3","*","4","+","1","*","6"] : string list
+val it = ["+","*","+","2","5","*","3","4","*","1","6"] : string list
+val it = ["2","5","+","3","4","*","*","1","6","*","+"] : string list
+val left_subtree = <fn> : 'a BinaryTree -> 'a BinaryTree
+val right_subtree = <fn> : 'a BinaryTree -> 'a BinaryTree
+exception label_has_nil_argument
+val label = <fn> : 'a BinaryTree -> 'a
+val Tree =
+  bt
+    (2,btempty,
+     bt (3,btempty,bt (7,bt (6,bt (5,btempty,btempty),btempty),bt (8,btempty,btempty))))
+  : int BinaryTree
+val Tree1 = bt (3,btempty,btempty) : int BinaryTree
+val Tree2 = bt (5,bt (1,btempty,btempty),btempty) : int BinaryTree
+val Tree3 = bt (7,bt (4,btempty,btempty),bt (12,btempty,btempty)) : int BinaryTree
+val Tree4 =
+  bt
+    ("*",
+     bt
+       ("/",bt ("-",bt ("7",btempty,btempty),bt ("a",btempty,btempty)),
+        bt ("5",btempty,btempty)),
+     bt
+       ("exp",bt ("+",bt ("a",btempty,btempty),bt ("b",btempty,btempty)),
+        bt ("3",btempty,btempty))) : string BinaryTree
+val Expression =
+  bt
+    ("+",
+     bt
+       ("*",bt ("+",bt ("2",btempty,btempty),bt ("5",btempty,btempty)),
+        bt ("*",bt ("3",btempty,btempty),bt ("4",btempty,btempty))),
+     bt ("*",bt ("1",btempty,btempty),bt ("6",btempty,btempty))) : string BinaryTree
+val it = true : bool
+val it = false : bool
+val it = true : bool
+val it = false : bool
+val it = false : bool
+val it = [2,3,5,6,7,8] : int list
+val it = [2,3,7,6,5,8] : int list
+val it = [5,6,8,7,3,2] : int list
+val it = ["2","+","5","*","3","*","4","+","1","*","6"] : string list
+val it = ["+","*","+","2","5","*","3","4","*","1","6"] : string list
+val it = ["2","5","+","3","4","*","*","1","6","*","+"] : string list
+val it = () : unit
+val showTree = <fn> : int BinaryTree -> string
+val checkTree = <fn> : string * int BinaryTree * int BinaryTree -> unit
+val emptyInts = btempty : int BinaryTree
+
+--- lookup (slide 49) ---
+PASS | lookup(Tree,6) | got true | expected true
+PASS | lookup(Tree,1) | got false | expected false
+PASS | lookup(Tree,9) | got false | expected false
+PASS | lookup(Tree,8) | got true | expected true
+PASS | lookup(btempty,6) | got false | expected false
+PASS | lookup(Tree,2) | got true | expected true
+PASS | lookup(Tree,3) | got true | expected true
+PASS | lookup(Tree,7) | got true | expected true
+PASS | lookup(Tree,5) | got true | expected true
+PASS | lookup(Tree,4) | got false | expected false
+PASS | lookup(Tree,0) | got false | expected false
+PASS | lookup(Tree,~1) | got false | expected false
+PASS | lookup(Tree1,3) | got true | expected true
+PASS | lookup(Tree1,4) | got false | expected false
+PASS | lookup(Tree2,1) | got true | expected true
+PASS | lookup(Tree2,5) | got true | expected true
+PASS | lookup(Tree2,2) | got false | expected false
+PASS | lookup(Tree3,4) | got true | expected true
+PASS | lookup(Tree3,7) | got true | expected true
+PASS | lookup(Tree3,12) | got true | expected true
+PASS | lookup(Tree3,10) | got false | expected false
+
+--- inorder (slide 50) ---
+PASS | inorder(Expression) | got ["2","+","5","*","3","*","4","+","1","*","6"] | expected ["2","+","5","*","3","*","4","+","1","*","6"]
+PASS | inorder(btempty) | got [] | expected []
+PASS | inorder(Tree) | got [2,3,5,6,7,8] | expected [2,3,5,6,7,8]
+PASS | inorder(Tree1) | got [3] | expected [3]
+PASS | inorder(Tree2) | got [1,5] | expected [1,5]
+PASS | inorder(Tree3) | got [4,7,12] | expected [4,7,12]
+PASS | inorder(Tree4) | got ["7","-","a","/","5","*","a","+","b","exp","3"] | expected ["7","-","a","/","5","*","a","+","b","exp","3"]
+
+--- preorder (slide 50) ---
+PASS | preorder(Expression) | got ["+","*","+","2","5","*","3","4","*","1","6"] | expected ["+","*","+","2","5","*","3","4","*","1","6"]
+PASS | preorder(btempty) | got [] | expected []
+PASS | preorder(Tree) | got [2,3,7,6,5,8] | expected [2,3,7,6,5,8]
+PASS | preorder(Tree1) | got [3] | expected [3]
+PASS | preorder(Tree2) | got [5,1] | expected [5,1]
+PASS | preorder(Tree3) | got [7,4,12] | expected [7,4,12]
+PASS | preorder(Tree4) | got ["*","/","-","7","a","5","exp","+","a","b","3"] | expected ["*","/","-","7","a","5","exp","+","a","b","3"]
+
+--- postorder (slide 50) ---
+PASS | postorder(Expression) | got ["2","5","+","3","4","*","*","1","6","*","+"] | expected ["2","5","+","3","4","*","*","1","6","*","+"]
+PASS | postorder(btempty) | got [] | expected []
+PASS | postorder(Tree) | got [5,6,8,7,3,2] | expected [5,6,8,7,3,2]
+PASS | postorder(Tree1) | got [3] | expected [3]
+PASS | postorder(Tree2) | got [1,5] | expected [1,5]
+PASS | postorder(Tree3) | got [4,12,7] | expected [4,12,7]
+PASS | postorder(Tree4) | got ["7","a","-","5","/","a","b","+","3","exp","*"] | expected ["7","a","-","5","/","a","b","+","3","exp","*"]
+
+--- left_subtree (slide 53) ---
+PASS | left_subtree(btempty) | got btempty | expected btempty
+PASS | left_subtree(Tree1) | got btempty | expected btempty
+PASS | left_subtree(Tree2) | got bt(1,btempty,btempty) | expected bt(1,btempty,btempty)
+PASS | left_subtree(Tree3) | got bt(4,btempty,btempty) | expected bt(4,btempty,btempty)
+PASS | left_subtree(Tree) | got btempty | expected btempty
+PASS | left_subtree(left_subtree(Tree3)) | got btempty | expected btempty
+
+--- right_subtree (slide 53) ---
+PASS | right_subtree(btempty) | got btempty | expected btempty
+PASS | right_subtree(Tree1) | got btempty | expected btempty
+PASS | right_subtree(Tree2) | got btempty | expected btempty
+PASS | right_subtree(Tree3) | got bt(12,btempty,btempty) | expected bt(12,btempty,btempty)
+PASS | right_subtree(right_subtree(Tree)) | got bt(7,bt(6,bt(5,btempty,btempty),btempty),bt(8,btempty,btempty)) | expected bt(7,bt(6,bt(5,btempty,btempty),btempty),bt(8,btempty,btempty))
+PASS | bt(label(Tree3),left_subtree(Tree3),right_subtree(Tree3)) | got bt(7,bt(4,btempty,btempty),bt(12,btempty,btempty)) | expected bt(7,bt(4,btempty,btempty),bt(12,btempty,btempty))
+
+--- label (slide 53) ---
+PASS | label(Tree) | got 2 | expected 2
+PASS | label(Tree1) | got 3 | expected 3
+PASS | label(Tree2) | got 5 | expected 5
+PASS | label(Tree3) | got 7 | expected 7
+PASS | label(Tree4) | got "*" | expected "*"
+PASS | label(Expression) | got "+" | expected "+"
+PASS | label(left_subtree(Tree3)) | got 4 | expected 4
+PASS | label(right_subtree(Tree)) | got 3 | expected 3
+PASS | label(btempty) | got "raised label_has_nil_argument" | expected "raised label_has_nil_argument"
+PASS | label(left_subtree(Tree1)) | got "raised label_has_nil_argument" | expected "raised label_has_nil_argument"
+- 

@@ -1,0 +1,96 @@
+Standard ML of New Jersey [Version 2026.3; 64-bit; October 19, 2026]
+[opening tests/test_05_higher_order.sml]
+[opening tests/check.sml]
+tests/check.sml:11.20 Warning: calling polyEqual
+val check = <fn> : (''a -> string) -> string * ''a * ''a -> unit
+val showString = <fn> : string -> string
+val showList = <fn> : ('a -> string) -> 'a list -> string
+val checkInt = <fn> : string * int * int -> unit
+val checkBool = <fn> : string * bool * bool -> unit
+val checkString = <fn> : string * string * string -> unit
+val checkIntList = <fn> : string * int list * int list -> unit
+val checkBoolList = <fn> : string * bool list * bool list -> unit
+val checkStringList = <fn> : string * string list * string list -> unit
+val checkIntListList = <fn> : string * int list list * int list list -> unit
+val showReal = <fn> : real -> string
+val checkReal = <fn> : string * real * real -> unit
+val section = <fn> : string -> unit
+val it = () : unit
+[opening 05_higher_order.sml]
+05_higher_order.sml:9.10 Warning: calling polyEqual
+val apply = <fn> : (''a -> 'b) * ''a list -> 'b list
+val square = <fn> : int -> int
+val it = [4,9,16] : int list
+val double = <fn> : int -> int
+val it = [2,6,10,14] : int list
+05_higher_order.sml:25.6 Warning: calling polyEqual
+val apply = <fn> : (''a -> 'b) * ''a list -> 'b list
+val exp = <fn> : int * int -> int
+val exp1 = <fn> : int -> int -> int
+val it = <fn> : int -> int
+val it = <fn> : int -> int
+val it = () : unit
+
+--- square (slide 41) ---
+PASS | square(0) | got 0 | expected 0
+PASS | square(1) | got 1 | expected 1
+PASS | square(3) | got 9 | expected 9
+PASS | square(~3) | got 9 | expected 9
+PASS | square(12) | got 144 | expected 144
+
+--- double (slide 17, used on slide 42) ---
+PASS | double(0) | got 0 | expected 0
+PASS | double(7) | got 14 | expected 14
+PASS | double(~7) | got ~14 | expected ~14
+
+--- apply (slides 41 to 43) ---
+PASS | apply(square,[2,3,4]) | got [4,9,16] | expected [4,9,16]
+PASS | apply(double,[1,3,5,7]) | got [2,6,10,14] | expected [2,6,10,14]
+PASS | apply(square,[]) | got [] | expected []
+PASS | apply(square,[5]) | got [25] | expected [25]
+PASS | apply(double,[~1,0,1]) | got [~2,0,2] | expected [~2,0,2]
+PASS | apply(not,[true,false]) | got [false,true] | expected [false,true]
+PASS | apply(hd,[[1,2],[3]]) | got [1,3] | expected [1,3]
+PASS | apply(Int.toString,[1,2]) | got ["1","2"] | expected ["1","2"]
+PASS | apply(square,apply(double,[1,2])) | got [4,16] | expected [4,16]
+PASS | apply(square,[1,2,3]) against map | got [1,4,9] | expected [1,4,9]
+PASS | apply(double,[]) against map | got [] | expected []
+val it = <fn> : ('a -> 'b) -> 'a list -> 'b list
+
+--- exp (slide 43) ---
+PASS | exp(2,0) | got 1 | expected 1
+PASS | exp(2,1) | got 2 | expected 2
+PASS | exp(2,10) | got 1024 | expected 1024
+PASS | exp(3,4) | got 81 | expected 81
+PASS | exp(10,3) | got 1000 | expected 1000
+PASS | exp(1,30) | got 1 | expected 1
+PASS | exp(0,0) | got 1 | expected 1
+PASS | exp(0,5) | got 0 | expected 0
+PASS | exp(~2,3) | got ~8 | expected ~8
+PASS | exp(~2,4) | got 16 | expected 16
+
+--- exp1, corrected (slide 43) ---
+PASS | exp1 2 0 | got 1 | expected 1
+PASS | exp1 2 1 | got 2 | expected 2
+PASS | exp1 2 10 | got 1024 | expected 1024
+PASS | exp1 3 4 | got 81 | expected 81
+PASS | exp1 10 3 | got 1000 | expected 1000
+PASS | exp1 1 30 | got 1 | expected 1
+PASS | exp1 0 0 | got 1 | expected 1
+PASS | exp1 0 5 | got 0 | expected 0
+PASS | exp1 ~2 3 | got ~8 | expected ~8
+PASS | exp1 ~2 4 | got 16 | expected 16
+PASS | exp1 5 3 against exp(5,3) | got 125 | expected 125
+
+--- exp1 partially applied (slide 44) ---
+val powersOf3 = <fn> : int -> int
+val powersOf10 = <fn> : int -> int
+PASS | powersOf3 0 | got 1 | expected 1
+PASS | powersOf3 1 | got 3 | expected 3
+PASS | powersOf3 4 | got 81 | expected 81
+PASS | powersOf10 0 | got 1 | expected 1
+PASS | powersOf10 1 | got 10 | expected 10
+PASS | powersOf10 6 | got 1000000 | expected 1000000
+PASS | map (exp1 3) [0,1,2,3] | got [1,3,9,27] | expected [1,3,9,27]
+PASS | apply(exp1 2,[0,1,2,3,4]) | got [1,2,4,8,16] | expected [1,2,4,8,16]
+- 
