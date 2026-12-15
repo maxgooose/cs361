@@ -1,0 +1,39 @@
+
+--- f/2 with the cut (slide 41) ---
+PASS | findall(Y, f(0, Y), Answers) | got [1] | expected [1]
+PASS | findall(Y, f(1, Y), Answers) | got [5] | expected [5]
+PASS | findall(Y, f(7, Y), Answers) | got [5] | expected [5]
+PASS | findall(Y, f(2.5, Y), Answers) | got [5] | expected [5]
+PASS | f(0, 1) | got true | expected true
+PASS | f(3, 5) | got true | expected true
+PASS | f(3, 1) | got false | expected false
+PASS | f(3, 4) | got false | expected false
+PASS | findall(X, f(X, 1), Answers) | got [0] | expected [0]
+PASS | findall(Y, f(-3, Y), Answers) | got [5] | expected [5]
+note: slide 33 version: no answer, because of X>0. Here the second clause takes every x that is not 0
+PASS | f(0, 5) | got true | expected true
+note: slide 33 version: false. Here f(0,5) does not match the first clause, so the cut is not reached
+PASS | findall(Y, f(a, Y), Answers) | got [5] | expected [5]
+note: slide 33 version: error, a>0 cannot be computed. Here nothing is computed
+
+--- bsort/2 (slide 42) ---
+PASS | findall(Ans, bsort([5, 2, 3, 1], Ans), Answers) | got [[1, 2, 3, 5]] | expected [[1, 2, 3, 5]]
+PASS | findall(S, bsort([2, 5, 3, 1], S), Answers) | got [[1, 2, 3, 5]] | expected [[1, 2, 3, 5]]
+PASS | findall(S, bsort([2, 3, 5, 1], S), Answers) | got [[1, 2, 3, 5]] | expected [[1, 2, 3, 5]]
+PASS | findall(S, bsort([2, 3, 1, 5], S), Answers) | got [[1, 2, 3, 5]] | expected [[1, 2, 3, 5]]
+PASS | findall(S, bsort([2, 1, 3, 5], S), Answers) | got [[1, 2, 3, 5]] | expected [[1, 2, 3, 5]]
+PASS | findall(S, bsort([1, 2, 3, 5], S), Answers) | got [[1, 2, 3, 5]] | expected [[1, 2, 3, 5]]
+PASS | findall(S, bsort([], S), Answers) | got [[]] | expected [[]]
+PASS | findall(S, bsort([7], S), Answers) | got [[7]] | expected [[7]]
+PASS | findall(S, bsort([1, 2], S), Answers) | got [[1, 2]] | expected [[1, 2]]
+PASS | findall(S, bsort([2, 1], S), Answers) | got [[1, 2]] | expected [[1, 2]]
+PASS | findall(S, bsort([1, 2, 3, 4, 5], S), Answers) | got [[1, 2, 3, 4, 5]] | expected [[1, 2, 3, 4, 5]]
+PASS | findall(S, bsort([5, 4, 3, 2, 1], S), Answers) | got [[1, 2, 3, 4, 5]] | expected [[1, 2, 3, 4, 5]]
+PASS | findall(S, bsort([3, 1, 3, 1], S), Answers) | got [[1, 1, 3, 3]] | expected [[1, 1, 3, 3]]
+PASS | findall(S, bsort([4, 4, 4], S), Answers) | got [[4, 4, 4]] | expected [[4, 4, 4]]
+PASS | findall(S, bsort([0, -2, 3.5, -7], S), Answers) | got [[-7, -2, 0, 3.5]] | expected [[-7, -2, 0, 3.5]]
+PASS | bsort([3, 1, 2], [1, 2, 3]) | got true | expected true
+PASS | bsort([1, 2, 3], [1, 2, 3]) | got true | expected true
+PASS | bsort([3, 1, 2], [1, 3, 2]) | got false | expected false
+PASS | bsort([3, 1, 2], [3, 1, 2]) | got false | expected false
+PASS | bsort([b, a], _) | got error | expected error

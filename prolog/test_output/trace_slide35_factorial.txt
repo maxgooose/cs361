@@ -1,0 +1,11 @@
+[Thread main]  T [35] Call: factorial(4, _10986)
+[Thread main]  T [42] Call: factorial(3, _12012)
+[Thread main]  T [49] Call: factorial(2, _12960)
+[Thread main]  T [56] Call: factorial(1, _13908)
+[Thread main]  T [63] Call: factorial(0, _14856)
+[Thread main]  T [63 +0.0ms] Exit: factorial(0, 1)
+[Thread main]  T [56 +0.1ms] Exit: factorial(1, 1)
+[Thread main]  T [49 +0.2ms] Exit: factorial(2, 2)
+[Thread main]  T [42 +0.3ms] Exit: factorial(3, 6)
+[Thread main]  T [35 +0.4ms] Exit: factorial(4, 24)
+X = 24

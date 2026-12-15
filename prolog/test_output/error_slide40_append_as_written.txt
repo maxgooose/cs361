@@ -1,0 +1,4 @@
+append1([english,russian],[spanish],L): answers []
+append([english,russian],[spanish],L): answers []
+append1([],[spanish],Z): answers []
+append([],[spanish],Z): answers [[spanish]]

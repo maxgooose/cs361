@@ -1,0 +1,22 @@
+SWI-Prolog version 11.0.2 for arm64-darwin
+Loading the source files
+  01_logic_programs.pl loaded, no error and no warning
+  02_royal_family.pl loaded, no error and no warning
+  03_likes.pl loaded, no error and no warning
+  04_functions_and_recursion.pl loaded, no error and no warning
+  05_lists.pl loaded, no error and no warning
+  06_cut.pl loaded, no error and no warning
+Running the tests
+  test_01_logic_programs: 41 passed, 0 failed
+  test_02_royal_family: 32 passed, 0 failed
+  test_03_likes: 26 passed, 0 failed
+  test_04_functions_and_recursion: 152 passed, 0 failed
+  test_05_lists: 71 passed, 0 failed
+  test_06_cut: 32 passed, 0 failed
+Running the traces of slides 35 and 42
+  trace_slide35_factorial: 5 Call lines, 5 Exit lines
+  trace_slide42_bsort: 6 Call lines, 6 Exit lines
+Running the slide code that does not work as written
+  errors/slide40_append_as_written.pl: output saved
+  errors/slide41_cut_as_written.pl: output saved
+Total: 354 passed, 0 failed

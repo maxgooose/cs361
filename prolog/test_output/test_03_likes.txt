@@ -1,0 +1,32 @@
+
+--- loading the file (slide 29) ---
+PASS | consult('../03_likes') | got true | expected true
+PASS | ['../03_likes'] | got true | expected true
+
+--- likes/2 (slides 29, 30) ---
+PASS | likes(john, mary) | got true | expected true
+PASS | likes(mary, sue) | got true | expected true
+PASS | likes(mary, tom) | got true | expected true
+PASS | findall(X, likes(mary, X), Answers) | got [sue, tom] | expected [sue, tom]
+PASS | findall(X, likes(john, X), Answers) | got [mary] | expected [mary]
+PASS | findall(X, likes(X, mary), Answers) | got [john] | expected [john]
+PASS | findall(X, likes(X, tom), Answers) | got [mary] | expected [mary]
+PASS | findall(X, likes(sue, X), Answers) | got [] | expected []
+PASS | findall(X, likes(X, john), Answers) | got [] | expected []
+PASS | findall(X-Y, likes(X, Y), Answers) | got [john-mary, mary-sue, mary-tom] | expected [john-mary, mary-sue, mary-tom]
+PASS | findall(X, likes(X, X), Answers) | got [] | expected []
+PASS | likes(mary, john) | got false | expected false
+PASS | likes(sue, mary) | got false | expected false
+PASS | likes(tom, tom) | got false | expected false
+PASS | findall(X-Z, (likes(X, Y), likes(Y, Z)), Answers) | got [john-sue, john-tom] | expected [john-sue, john-tom]
+
+--- variables, constants, closed world (slides 30, 31) ---
+PASS | likes(mary, john) | got false | expected false
+PASS | findall(John, likes(mary, John), Answers) | got [sue, tom] | expected [sue, tom]
+PASS | likes(mary, _) | got true | expected true
+PASS | likes(_, tom) | got true | expected true
+PASS | likes(_, _) | got true | expected true
+PASS | likes(tom, _) | got false | expected false
+PASS | likes(_, john) | got false | expected false
+PASS | likes(john, tom) | got false | expected false
+PASS | likes(john, sue) | got false | expected false

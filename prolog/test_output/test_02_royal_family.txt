@@ -1,0 +1,36 @@
+
+--- p/2, parent (slide 21) ---
+PASS | p(edward7, george5) | got true | expected true
+PASS | p(victoria, edward7) | got true | expected true
+PASS | p(alexandra, george5) | got true | expected true
+PASS | p(george6, elizabeth2) | got true | expected true
+PASS | p(george5, george6) | got true | expected true
+PASS | p(george5, edward7) | got false | expected false
+PASS | p(victoria, george5) | got false | expected false
+PASS | p(elizabeth2, charles) | got false | expected false
+PASS | p(victoria, victoria) | got false | expected false
+PASS | findall(Y, p(victoria, Y), Answers) | got [edward7] | expected [edward7]
+PASS | findall(X, p(X, george5), Answers) | got [edward7, alexandra] | expected [edward7, alexandra]
+PASS | findall(X, p(X, victoria), Answers) | got [] | expected []
+PASS | findall(Y, p(elizabeth2, Y), Answers) | got [] | expected []
+PASS | findall(X-Y, p(X, Y), Answers) | got [edward7-george5, victoria-edward7, alexandra-george5, george6-elizabeth2, george5-george6] | expected [edward7-george5, victoria-edward7, alexandra-george5, george6-elizabeth2, george5-george6]
+
+--- g/2, grandparent (slides 21, 22, 27, 28) ---
+PASS | g(victoria, george5) | got true | expected true
+PASS | p(victoria, edward7), p(edward7, george5) | got true | expected true
+PASS | findall(Z, (p(victoria, Z), p(Z, george5)), Answers) | got [edward7] | expected [edward7]
+PASS | findall(X, g(victoria, X), Answers) | got [george5] | expected [george5]
+PASS | g(edward7, george6) | got true | expected true
+PASS | g(alexandra, george6) | got true | expected true
+PASS | g(george5, elizabeth2) | got true | expected true
+PASS | g(victoria, edward7) | got false | expected false
+PASS | g(george5, victoria) | got false | expected false
+PASS | g(victoria, george6) | got false | expected false
+PASS | g(victoria, victoria) | got false | expected false
+PASS | findall(X, g(X, george6), Answers) | got [edward7, alexandra] | expected [edward7, alexandra]
+PASS | findall(X, g(X, elizabeth2), Answers) | got [george5] | expected [george5]
+PASS | findall(X, g(X, george5), Answers) | got [victoria] | expected [victoria]
+PASS | findall(X, g(X, victoria), Answers) | got [] | expected []
+PASS | findall(X, g(elizabeth2, X), Answers) | got [] | expected []
+PASS | findall(X, g(george6, X), Answers) | got [] | expected []
+PASS | findall(X-Y, g(X, Y), Answers) | got [edward7-george6, victoria-george5, alexandra-george6, george5-elizabeth2] | expected [edward7-george6, victoria-george5, alexandra-george6, george5-elizabeth2]
